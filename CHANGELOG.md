@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 2.7.0
+
+- Add M-DOT-2 (model 33), M-DOT-6 (model 32) and M-DOT-9 (model 11) to the
+  touch, RGB symbol/status light and module-wide buzzer APIs. Enforce each
+  model's physical field limit: 2, 6 and 9 respectively. Test all five panel
+  models with synthetic broadcasts, gestures, terminal masks, feedback and
+  invalid field bounds; physical acceptance of the new models remains pending.
+- Add M-DOT-15LCD / M-DOT-15 (CAN model 27, `DeviceType.MDOT15`) with
+  fifteen touch inputs, independently addressed symbol/status RGB lights and
+  one module-wide buzzer. Preserve M-DOT-4's four-field limit.
+- Cover synthetic input/status decoding across all fifteen fields, field-10
+  gestures, high-field LED masks, status power indices, buzzer commands and
+  invalid configuration. M-DOT-15 physical acceptance remains pending.
+
 ## 2.6.0
 
 - Add explicitly configured M-DOT-4 symbol and status RGB light resources.

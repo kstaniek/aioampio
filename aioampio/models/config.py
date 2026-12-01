@@ -83,12 +83,20 @@ class DeviceType(Enum):
     MSERVS = 10
     MROL4S = 3
     MINOC4P = 26
+    MDOT2 = 33
     MDOT4 = 8
+    MDOT6 = 32
+    MDOT9 = 11
+    MDOT15 = 27
 
 
 # CAN type IDs from Ampio's node-red-contrib-ampio device catalog.
 TOUCH_PANEL_INPUT_COUNTS = {
+    DeviceType.MDOT2: 2,
     DeviceType.MDOT4: 4,
+    DeviceType.MDOT6: 6,
+    DeviceType.MDOT9: 9,
+    DeviceType.MDOT15: 15,
 }
 
 
@@ -196,7 +204,7 @@ class DeviceCfg(BaseModel):
 
     @model_validator(mode="after")
     def validate_panel_lights(self) -> DeviceCfg:
-        """Require verified panels, distinct surfaces, and collision-free IDs."""
+        """Require supported panels, distinct surfaces, and collision-free IDs."""
         if not self.panel_lights and not self.panel_buzzers:
             return self
         count = TOUCH_PANEL_INPUT_COUNTS.get(self.model)
