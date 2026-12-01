@@ -18,6 +18,7 @@ from aioampio.models.switch import Switch
 from aioampio.models.text import Text
 from aioampio.models.binary_sensor import BinarySensor
 from aioampio.models.valve import Valve
+from aioampio.models.touch_button import TouchButton
 
 
 if TYPE_CHECKING:
@@ -33,6 +34,7 @@ type AmpioEntityResource = (
     | Cover
     | Climate
     | AlarmControlPanel
+    | TouchButton
 )
 type AmpioResource = Device | Floor | Area | AmpioEntityResource
 
@@ -136,6 +138,7 @@ class AmpioConfig:
                 ("covers", Cover),
                 ("valves", Valve),
                 ("climates", Climate),
+                ("touch_buttons", TouchButton),
             ]
 
             for attr, cls in subresources:

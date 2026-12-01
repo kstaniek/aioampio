@@ -62,6 +62,17 @@ class StateStore:
         """Get a snapshot of all stored values."""
         return dict(self._values)
 
+    async def invalidate(self, topics: list[str]) -> None:
+        """Forget cached topics silently so the next report is delivered anew.
+
+        This does not cancel queued notifications or change unrelated
+        resources. Consumers must ignore old-session notifications until
+        receive workers have stopped and the new session can begin.
+        """
+        async with self._lock:
+            for topic in topics:
+                self._values.pop(topic, None)
+
     def on_change(
         self, cb: ChangeCallback, *, topic: str | None = None
     ) -> Callable[[], None]:

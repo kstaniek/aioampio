@@ -1,0 +1,76 @@
+{
+  "model": 8,
+  "can_id": 7998,
+  "capture_date": "2026-12-01",
+  "source": "Receive-only Waveshare capture; user-operated M-DOT-4 buttons 1 through 4. PCB and firmware not recorded.",
+  "frames": [
+    {
+      "elapsed": 0.0,
+      "data": "fe0f000000010000"
+    },
+    {
+      "elapsed": 222.832364,
+      "data": "fe0f010000010000"
+    },
+    {
+      "elapsed": 223.656209,
+      "data": "fe0f000000010000"
+    },
+    {
+      "elapsed": 272.532302,
+      "data": "fe0f010000010000"
+    },
+    {
+      "elapsed": 275.440326,
+      "data": "fe0f000000010000"
+    },
+    {
+      "elapsed": 277.014166,
+      "data": "fe0f010000010000"
+    },
+    {
+      "elapsed": 277.135218,
+      "data": "fe0f000000010000"
+    },
+    {
+      "elapsed": 277.275315,
+      "data": "fe0f010000010000"
+    },
+    {
+      "elapsed": 277.510212,
+      "data": "fe0f000000010000"
+    },
+    {
+      "elapsed": 319.486286,
+      "data": "fe0f020000010000"
+    },
+    {
+      "elapsed": 320.810608,
+      "data": "fe0f000000010000"
+    },
+    {
+      "elapsed": 321.948282,
+      "data": "fe0f040000010000"
+    },
+    {
+      "elapsed": 323.333378,
+      "data": "fe0f000000010000"
+    },
+    {
+      "elapsed": 324.846405,
+      "data": "fe0f080000010000"
+    },
+    {
+      "elapsed": 325.283598,
+      "data": "fe0f080000090000"
+    },
+    {
+      "elapsed": 326.128236,
+      "data": "fe0f080000010000"
+    },
+    {
+      "elapsed": 326.213865,
+      "data": "fe0f000000010000"
+    }
+  ]
+}
