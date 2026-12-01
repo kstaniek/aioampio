@@ -19,3 +19,4 @@ class ResourceTypes(Enum):
     COVER = "cover"
     VALVE = "valve"
     CLIMATE = "climate"
+    TOUCH_BUTTON = "touch_button"

@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 2.5.0
+
+- Add explicit read-only M-DOT-4 touch-button resources and a
+  `bridge.touch_buttons` controller. Emit press/release, configurable local
+  long-press and double-press events with independent timing, event snapshots,
+  and sequence numbers. Require a fresh baseline after connection gaps and
+  cancel pending gestures during shutdown or resource deletion. Preserve a
+  user-operated receive-only capture from panel `0x1F3E` as a regression
+  fixture, including all four inputs, a hold, and a double tap. Other panel
+  models remain outside the initial supported set.
+  Direct live controller validation on the same panel also confirmed
+  press/release, double-press, and a long-press event while the input was held.
+
 ## 2.4.0
 
 - Pace Satel alarm command fragments with a 10 ms inter-frame gap and serialize

@@ -82,6 +82,13 @@ class DeviceType(Enum):
     MSERVS = 10
     MROL4S = 3
     MINOC4P = 26
+    MDOT4 = 8
+
+
+# CAN type IDs from Ampio's node-red-contrib-ampio device catalog.
+TOUCH_PANEL_INPUT_COUNTS = {
+    DeviceType.MDOT4: 4,
+}
 
 
 MASKED_LIGHT_OUTPUT_COUNTS = {DeviceType.MLED: 16, DeviceType.MREL8S: 8}
@@ -182,6 +189,44 @@ class DeviceCfg(BaseModel):
     switches: list[SwitchCfg] = Field(default_factory=list)
     valves: list[ValveCfg] = Field(default_factory=list)
     climates: list[ClimateCfg] = Field(default_factory=list)
+    touch_buttons: list[TouchButtonCfg] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_touch_buttons(self) -> DeviceCfg:
+        """Require distinct physical touch inputs on a known panel model."""
+        # pylint: disable=not-an-iterable
+        if not self.touch_buttons:
+            return self
+        count = TOUCH_PANEL_INPUT_COUNTS.get(self.model)
+        if count is None:
+            raise ValueError("Touch buttons require a supported M-DOT panel model")
+        identifiers: set[str] = set()
+        for field in (
+            "touch_buttons",
+            "binary_sensors",
+            "sensors",
+            "lights",
+            "covers",
+            "alarm_control_panels",
+            "texts",
+            "switches",
+            "valves",
+            "climates",
+        ):
+            for item in getattr(self, field):
+                identifier = resource_id(item.id, self.can_id)
+                if identifier in identifiers:
+                    raise ValueError(f"Duplicate resource ID: {identifier}")
+                identifiers.add(identifier)
+        inputs: set[int] = set()
+        for button in self.touch_buttons:  # pylint: disable=not-an-iterable
+            channel = int(button.states[0].split(".")[1])
+            if not 1 <= channel <= count:
+                raise ValueError(f"Touch button input must be in 1..{count}")
+            if channel in inputs:
+                raise ValueError(f"Duplicate touch button input: {channel}")
+            inputs.add(channel)
+        return self
 
     @model_validator(mode="after")
     def validate_light_groups(self) -> DeviceCfg:
@@ -207,6 +252,7 @@ class DeviceCfg(BaseModel):
             "switches",
             "valves",
             "climates",
+            "touch_buttons",
         ):
             for item in getattr(self, field):
                 identifier = resource_id(item.id, self.can_id)
@@ -253,6 +299,27 @@ class DeviceCfg(BaseModel):
             if index in indices:
                 raise ValueError(f"Duplicate output in light group {group.id}")
             indices.add(index)
+
+
+class TouchButtonCfg(PlatformCfg):
+    """One physical capacitive input with locally recognized gestures."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    platform: str = "touch_button"
+    long_press_ms: int = Field(default=800, strict=True, ge=1, le=60000)
+    double_press_ms: int = Field(default=400, strict=True, ge=1, le=5000)
+
+    @model_validator(mode="after")
+    def validate_input(self) -> TouchButtonCfg:
+        """A gesture recognizer must follow exactly one physical input."""
+        if not str(self.id).strip():
+            raise ValueError("Touch button ID must not be blank")
+        if len(self.states) != 1 or not self.states[0].startswith("binout."):
+            raise ValueError("Touch buttons require exactly one binout input state")
+        self.states = [f"binout.{int(self.states[0].split('.')[1])}"]
+        return self
 
 
 class SensorCfg(PlatformCfg):

@@ -44,6 +44,7 @@ from aioampio.controllers.switches import SwitchesController
 from aioampio.controllers.texts import TextsController
 from aioampio.controllers.floors import FloorsController
 from aioampio.controllers.valves import ValvesController
+from aioampio.controllers.touch_buttons import TouchButtonsController
 
 from .controllers.lights import LightsController
 from .controllers.devices import DevicesController
@@ -102,6 +103,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._covers = CoversController(self)
         self._valves = ValvesController(self)
         self._climates = ClimatesController(self)
+        self._touch_buttons = TouchButtonsController(self)
 
         self._whitelist: set[int] = set()
         self._module_traffic = ModuleTraffic(())
@@ -220,6 +222,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             self._covers.initialize(),
             self._valves.initialize(),
             self._climates.initialize(),
+            self._touch_buttons.initialize(),
         )
 
     async def start(self) -> None:
@@ -251,6 +254,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._stop_event.set()
         self._reconnect_now.set()
         try:
+            await self._touch_buttons.reset()
             if self._transport is not None:
                 self._transport.cancel()
                 with suppress(asyncio.CancelledError):
@@ -259,6 +263,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             self.logger.exception("Bridge transport failed during shutdown")
         finally:
             await self._stop_rx_workers()
+            await self._touch_buttons.reset()
             if self._bus is not None:
                 await self._teardown_session(self._bus, None)
             self._clear_connect_state()
@@ -525,6 +530,11 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         return self._climates
 
     @property
+    def touch_buttons(self) -> TouchButtonsController:
+        """Return physical touch inputs and gesture subscriptions."""
+        return self._touch_buttons
+
+    @property
     def config(self) -> AmpioConfig:
         """Return the current configuration."""
         return self._config
@@ -602,6 +612,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         had_rx = False
         notifier: can.Notifier | None = None
         try:
+            await self._touch_buttons.resume()
             async with self._bus_lock:
                 self._bus = bus
                 self._apply_filters()
@@ -660,6 +671,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
                     batch_size = 0
                     batch_started = time.monotonic()
         finally:
+            await self._touch_buttons.reset()
             self._connected_evt.clear()
             self._reconnect_now.set()
             if self._connection_state == ConnectionState.CONNECTED:
@@ -667,6 +679,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             try:
                 await self._stop_rx_workers()
             finally:
+                await self._touch_buttons.reset()
                 await self._teardown_session(bus, notifier)
                 self._clear_connect_state()
                 while not self._proc_queue.empty():

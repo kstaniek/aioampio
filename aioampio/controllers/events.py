@@ -17,6 +17,7 @@ class EventType(Enum):
     RESOURCE_DELETED = "delete"
 
     ENTITY_UPDATED = "entity_updated"
+    BUTTON_EVENT = "button_event"
 
 
 EventCallBackType = Callable[[EventType, dict | None], None]

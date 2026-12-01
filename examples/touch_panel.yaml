@@ -1,0 +1,20 @@
+# Use your actual panel CAN ID, model, and physical input numbers.
+devices:
+  - can_id: 0x1f3e
+    model: 8
+    name: Study M-DOT-4
+    touch_buttons:
+      - id: button1
+        name: Study button 1
+        states: [binout.1]
+        long_press_ms: 800
+        double_press_ms: 400
+      - id: button2
+        name: Study button 2
+        states: [binout.2]
+      - id: button3
+        name: Study button 3
+        states: [binout.3]
+      - id: button4
+        name: Study button 4
+        states: [binout.4]

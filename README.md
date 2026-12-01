@@ -17,6 +17,102 @@ Assistant imports in a fresh interpreter while initializing the library.
 
 ## Version 2
 
+### Touch panels (2.5.0)
+
+Configure each physical touch field explicitly under `touch_buttons`. These
+are read-only input resources in `bridge.touch_buttons`; they do not send CAN
+commands. The existing `FE 0F` decoder supplies `binout.1`, `binout.2`, etc.
+
+```yaml
+devices:
+  - can_id: 0x1f3e # Replace with your panel's actual CAN ID.
+    model: 8       # M-DOT-4
+    name: Study panel
+    touch_buttons:
+      - id: button1
+        name: Study button 1
+        states: [binout.1]
+        long_press_ms: 800
+        double_press_ms: 400
+      - id: button4
+        name: Study button 4
+        states: [binout.4]
+```
+
+| CAN model | DeviceType | Physical fields |
+| --- | --- | --- |
+| 8 | MDOT4 | 4 |
+
+Model IDs follow [Ampio's device catalog](https://github.com/ampio-com/node-red-contrib-ampio/blob/master/ampioin/db/devtypes.json).
+The initial supported model is M-DOT-4. On 2026-12-01, a receive-only capture
+from the user's panel at `0x1F3E` confirmed inputs 1-4, a 2.908-second hold,
+and a double tap with a 140 ms release-to-press gap. The fixture in
+`tests/fixtures/mdot4_touch_inputs.json` preserves the raw frames and relative
+arrival times; its regression test replays them through the decoder and
+gesture controller. The first 824 ms interaction also exceeds the default
+800 ms long-press threshold. PCB and firmware versions were not recorded;
+this evidence does not establish acceptance for other firmware or models.
+The running controller was also checked directly against the same panel:
+button 1 emitted two press/release pairs followed by `double_press` (214 ms
+between the first release and second press), then `press`, `long_press` after
+802 ms while still held, and `release`. The receive-only monitor rejected any
+attempt to transmit through the bridge and was closed after validation.
+Input broadcasts must be enabled on the panel. Other models can be added
+after checking their CAN type, physical field count, and input mapping.
+Display widgets, RFID, gestures from M-DOT-GEST,
+and panel backlight or buzzer commands are outside this API.
+
+```python
+from aioampio.controllers.events import EventType
+from aioampio.models.touch_button import TouchButton
+
+
+def on_button(event: EventType, button: TouchButton) -> None:
+    print(button.id, button.event_type, button.event_sequence, button.pressed)
+
+
+unsubscribe = bridge.touch_buttons.subscribe(
+    on_button,
+    id_filter="00001f3e_button1",
+    event_filter=EventType.BUTTON_EVENT,
+)
+# Call unsubscribe() when your consumer is unloaded.
+```
+
+Each `BUTTON_EVENT` callback receives a separate resource snapshot. Its
+`event_type` is a `TouchButtonEvent` string enum: `press`, `release`,
+`long_press`, or `double_press`. `event_sequence` increases for every gesture,
+including repeated actions of the same type. `RESOURCE_UPDATED` reports
+changes to the input's `pressed` state; filter on `BUTTON_EVENT` when acting
+on gestures. Resource IDs, owner lookup, area metadata, and subscription
+filters follow the other controllers.
+
+Press and release events are immediate. A long press fires once while held,
+after `long_press_ms` (default 800 ms), followed by release when the button is
+released. A double press fires on completion of two short taps whose intervening
+release-to-press gap is at most `double_press_ms` (default 400 ms). Both taps
+also emit their ordinary press/release events. A long press cannot form half
+of a double press; three rapid taps produce one double and one unpaired tap.
+Timing uses the local event loop's monotonic clock and reflects frame arrival
+times, so gateway buffering and missing transitions can affect recognition.
+These are locally derived gestures, separate from rules configured in Ampio
+Designer. The library does not emit a delayed single-click event.
+
+The first input report after initialization or reconnect establishes a baseline
+and emits no gesture. A button already held at that point must be released
+before a new press can be recognized. Disconnect, stop, deletion, and controller
+close cancel pending holds; click sequences do not span sessions. Unchanged
+periodic broadcasts do not repeat actions. Initial state is unknown (`None`).
+
+Exactly one `binout` state in the model's physical input range is required per
+resource. Duplicate touch inputs, resource-ID collisions, unsupported models,
+and invalid timing values fail configuration validation. Ordinary binary
+sensors may observe the same input under a different ID.
+
+Home Assistant consumers can adapt `BUTTON_EVENT` to an event entity with
+these four event types. That adapter belongs in `hacs-ampio`; this library
+does not import Home Assistant or automatically create its entities.
+
 ### Native MLED light groups (2.2.0)
 
 Add `light_groups` alongside a model-17 device's ordinary `lights`:
