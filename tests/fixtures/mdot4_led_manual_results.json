@@ -1,0 +1,95 @@
+{
+  "model": 8,
+  "can_id": 7998,
+  "physical_field": 2,
+  "test_date": "2026-12-01",
+  "pcb": null,
+  "firmware": null,
+  "source": "User visual confirmations after individual live commands through the Waveshare gateway. Payloads below were sent by the manual test script; they are not an independent raw bus capture.",
+  "preconditions": {
+    "backlight_active_for_field_2": "User confirmed enabled in configurator.",
+    "brightness": "User added a condition setting symbol and status brightness to 100%; later confirmed all four symbols illuminated white. The runtime brightness command is unknown."
+  },
+  "status_indicator": {
+    "format": "0c07036001<R><G><B><mask little-endian, 3 bytes>",
+    "on_before_color": "30f9ff01",
+    "off": "30f90001",
+    "tests": [
+      {
+        "selection": "red",
+        "payload": "0c07036001ff0000020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "green",
+        "payload": "0c0703600100ff00020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "blue",
+        "payload": "0c070360010000ff020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "white",
+        "payload": "0c07036001ffffff020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "off",
+        "payload": "30f90001",
+        "visually_confirmed": true
+      }
+    ]
+  },
+  "symbol_backlight": {
+    "format": "0c07035001<R><G><B><mask little-endian, 3 bytes>",
+    "rgb_only": true,
+    "tests": [
+      {
+        "selection": "red",
+        "payload": "0c07035001ff0000020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "green",
+        "payload": "0c0703500100ff00020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "blue",
+        "payload": "0c070350010000ff020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "white",
+        "payload": "0c07035001ffffff020000",
+        "visually_confirmed": true
+      },
+      {
+        "selection": "off",
+        "payload": "0c07035001000000020000",
+        "visually_confirmed": true
+      }
+    ],
+    "green_observation": "User reported steadily green. No measured hold time or restart test.",
+    "rgbw_red_retry": {
+      "payload": "0c07035001ff000000020000",
+      "precondition": "Symbols illuminated white.",
+      "visual_result": "Symbol 2 remained white."
+    }
+  },
+  "final_visual_state": {
+    "symbol_1": "white",
+    "symbol_2": "off",
+    "symbol_3": "white",
+    "symbol_4": "white",
+    "confirmation": "User confirmed symbol 2 off and the remaining three symbols 1, 3 and 4 white."
+  },
+  "limitations": [
+    "Only field 2 on this physical panel was actively tested.",
+    "PCB and firmware were not recorded.",
+    "No verified color readback, runtime brightness command, or restart persistence.",
+    "No persistent configuration writes were sent by the manual test script."
+  ]
+}

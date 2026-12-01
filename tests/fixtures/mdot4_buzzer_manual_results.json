@@ -1,0 +1,351 @@
+{
+  "model": 8,
+  "can_id": 7998,
+  "test_date": "2026-12-01",
+  "pcb": null,
+  "firmware": null,
+  "source": "Live submission through examples/example_panel_buzzer.py and the public controller API, not an independent raw bus capture.",
+  "tests": [
+    {
+      "action": "beep",
+      "tone": 6,
+      "seconds": 0.2,
+      "logical_payload": "0c070371010000060014000000000001",
+      "fresh_panel_broadcast_observed_before_send": true,
+      "successful_can_frame_submissions": 9,
+      "audibly_confirmed": null,
+      "confirmation_status": "User was away from the panel during the first submission; audible result unavailable."
+    },
+    {
+      "action": "beep_repeat",
+      "tone": 6,
+      "seconds": 0.2,
+      "logical_payload": "0c070371010000060014000000000001",
+      "fresh_panel_broadcast_observed_before_send": true,
+      "successful_can_frame_submissions": 9,
+      "audibly_confirmed": false,
+      "confirmation_status": "User reported no sound after the repeated 200 ms sequence command."
+    },
+    {
+      "action": "simple_buzzer_probe",
+      "tone": 6,
+      "seconds": 0.5,
+      "logical_payloads": [
+        "0c070370010632",
+        "0c070370000600"
+      ],
+      "fresh_panel_broadcast_observed_before_send": true,
+      "successful_can_frame_submissions": 10,
+      "audibly_confirmed": true,
+      "confirmation_status": "User confirmed audible sound. Final calibration established 10 ms ticks, so byte 50 represents 500 ms; OFF was submitted after 800 ms. Duration was not instrumentally measured.",
+      "requested_seconds_under_original_assumption": 0.5,
+      "encoded_duration_byte": 50
+    },
+    {
+      "action": "two_tone_sequence_probe",
+      "tone": 6,
+      "tone2": 20,
+      "logical_payload": "0c070371010000060014001400140002",
+      "successful_can_frame_submissions": 9,
+      "fresh_panel_broadcast_observed_before_send": true,
+      "audibly_confirmed": false,
+      "confirmation_status": "User reported no sound with both steps nonzero and two cycles. Sequence encoding is unverified on this model and excluded from the public API."
+    },
+    {
+      "action": "public_api_expiry_and_stop_probe",
+      "logical_payloads": [
+        "0c070370010602",
+        "0c07037001061e",
+        "0c070370000600"
+      ],
+      "fresh_panel_broadcast_observed_before_send": true,
+      "successful_can_frame_submissions": 15,
+      "audibly_confirmed": null,
+      "confirmation_status": "User reported that duration seemed miscalibrated; native time base remains unresolved."
+    },
+    {
+      "action": "nominal_one_second_calibration",
+      "requested_seconds": 1.0,
+      "encoded_duration_byte": 10,
+      "logical_payload": "0c07037001060a",
+      "fresh_panel_broadcast_observed_before_send": true,
+      "successful_can_frame_submissions": 5,
+      "audibly_confirmed": true,
+      "confirmation_status": "User heard a short chirp, clearly shorter than one second; duration byte 10 does not represent one second."
+    },
+    {
+      "action": "one_second_hardware_calibration",
+      "logical_payload": "0c070370010664",
+      "encoded_duration_byte": 100,
+      "actual_seconds_approximately": 1.0,
+      "successful_can_frame_submissions": 5,
+      "audibly_confirmed": true,
+      "confirmation_status": "User confirmed approximately one second without early OFF; hardware time base is 10 ms."
+    },
+    {
+      "action": "ten_second_refresh_probe",
+      "logical_payloads": [
+        "0c0703700106ff",
+        "0c0703700106ff",
+        "0c0703700106ff",
+        "0c0703700106ff",
+        "0c070370000600"
+      ],
+      "refresh_times_seconds": [
+        2.503,
+        5.004,
+        7.504
+      ],
+      "off_time_seconds": 10.003,
+      "successful_can_frame_submissions": 25,
+      "audibly_confirmed": true,
+      "confirmation_status": "User confirmed approximately 10 seconds of continuous sound without gaps."
+    },
+    {
+      "action": "tone_sweep_1_to_32",
+      "source": "Public controller API; no independent CAN or audio recording.",
+      "tone_order": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "seconds_per_tone": 1.0,
+      "target_silent_gap_seconds": 0.5,
+      "duration_byte": 100,
+      "elapsed_seconds": 47.683,
+      "successful_can_frame_submissions": 160,
+      "submission_times": [
+        {
+          "tone": 1,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 0.082
+        },
+        {
+          "tone": 2,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 1.585
+        },
+        {
+          "tone": 3,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 3.088
+        },
+        {
+          "tone": 4,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 4.591
+        },
+        {
+          "tone": 5,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 6.094
+        },
+        {
+          "tone": 6,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 7.597
+        },
+        {
+          "tone": 7,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 9.101
+        },
+        {
+          "tone": 8,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 10.604
+        },
+        {
+          "tone": 9,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 12.107
+        },
+        {
+          "tone": 10,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 13.61
+        },
+        {
+          "tone": 11,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 15.112
+        },
+        {
+          "tone": 12,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 16.615
+        },
+        {
+          "tone": 13,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 18.119
+        },
+        {
+          "tone": 14,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 19.622
+        },
+        {
+          "tone": 15,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 21.126
+        },
+        {
+          "tone": 16,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 22.628
+        },
+        {
+          "tone": 17,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 24.131
+        },
+        {
+          "tone": 18,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 25.633
+        },
+        {
+          "tone": 19,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 27.137
+        },
+        {
+          "tone": 20,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 28.64
+        },
+        {
+          "tone": 21,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 30.143
+        },
+        {
+          "tone": 22,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 31.646
+        },
+        {
+          "tone": 23,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 33.15
+        },
+        {
+          "tone": 24,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 34.653
+        },
+        {
+          "tone": 25,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 36.156
+        },
+        {
+          "tone": 26,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 37.66
+        },
+        {
+          "tone": 27,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 39.164
+        },
+        {
+          "tone": 28,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 40.667
+        },
+        {
+          "tone": 29,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 42.17
+        },
+        {
+          "tone": 30,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 43.674
+        },
+        {
+          "tone": 31,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 45.176
+        },
+        {
+          "tone": 32,
+          "seconds": 1,
+          "duration_byte": 100,
+          "submitted_at_seconds": 46.683
+        }
+      ],
+      "audibly_confirmed": "partial",
+      "confirmation_status": "User reported some tones were quiet or inaudible; individual tone numbers were not identified."
+    }
+  ],
+  "limitations": [
+    "No independent audio recording or buzzer acknowledgement was collected.",
+    "Tone 6, approximately one real second, and continuous 10-second refreshed playback were confirmed by the user; timing is not instrumentally measured.",
+    "The Designer display is scaled ten times higher than the observed hardware duration: displayed 25.5 s encodes byte 255, while byte 100 sounded approximately 1 s.",
+    "Two sequence probes were silent; their format is not supported by this implementation.",
+    "No stored touch-press sound settings were written."
+  ]
+}

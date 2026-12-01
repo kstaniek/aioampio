@@ -19,6 +19,8 @@ from aioampio.models.text import Text
 from aioampio.models.binary_sensor import BinarySensor
 from aioampio.models.valve import Valve
 from aioampio.models.touch_button import TouchButton
+from aioampio.models.panel_light import PanelLight
+from aioampio.models.panel_buzzer import PanelBuzzer
 
 
 if TYPE_CHECKING:
@@ -35,6 +37,8 @@ type AmpioEntityResource = (
     | Climate
     | AlarmControlPanel
     | TouchButton
+    | PanelLight
+    | PanelBuzzer
 )
 type AmpioResource = Device | Floor | Area | AmpioEntityResource
 
@@ -139,6 +143,8 @@ class AmpioConfig:
                 ("valves", Valve),
                 ("climates", Climate),
                 ("touch_buttons", TouchButton),
+                ("panel_lights", PanelLight),
+                ("panel_buzzers", PanelBuzzer),
             ]
 
             for attr, cls in subresources:
@@ -152,6 +158,11 @@ class AmpioConfig:
                         cls, subitem.model_dump()
                     )
                     item_obj.owner = device.id
+                    if (
+                        isinstance(item_obj, PanelLight)
+                        and item_obj.surface == "status"
+                    ):
+                        item_obj.states = [f"binout.{24 + item_obj.field}"]
                     self._items[item_obj.id] = item_obj
 
             self._add_light_groups(device)

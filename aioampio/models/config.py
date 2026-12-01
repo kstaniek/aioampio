@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from enum import Enum, unique
 import math
+from typing import Literal
 
 from pydantic import (
     BaseModel,
@@ -190,6 +191,53 @@ class DeviceCfg(BaseModel):
     valves: list[ValveCfg] = Field(default_factory=list)
     climates: list[ClimateCfg] = Field(default_factory=list)
     touch_buttons: list[TouchButtonCfg] = Field(default_factory=list)
+    panel_lights: list[PanelLightCfg] = Field(default_factory=list)
+    panel_buzzers: list[PanelBuzzerCfg] = Field(default_factory=list, max_length=1)
+
+    @model_validator(mode="after")
+    def validate_panel_lights(self) -> DeviceCfg:
+        """Require verified panels, distinct surfaces, and collision-free IDs."""
+        if not self.panel_lights and not self.panel_buzzers:
+            return self
+        count = TOUCH_PANEL_INPUT_COUNTS.get(self.model)
+        if count is None:
+            raise ValueError(
+                "Panel lights and buzzers require a supported M-DOT panel model"
+            )
+        identifiers: set[str] = set()
+        for attribute in (
+            "lights",
+            "panel_lights",
+            "panel_buzzers",
+            "touch_buttons",
+            "binary_sensors",
+            "sensors",
+            "covers",
+            "alarm_control_panels",
+            "texts",
+            "switches",
+            "valves",
+            "climates",
+        ):
+            for item in getattr(self, attribute):  # pylint: disable=not-an-iterable
+                identifier = resource_id(item.id, self.can_id)
+                if identifier in identifiers:
+                    raise ValueError(f"Duplicate resource ID: {identifier}")
+                identifiers.add(identifier)
+        for group in self.light_groups:  # pylint: disable=not-an-iterable
+            identifier = resource_id(f"light_group_{group.id}", self.can_id)
+            if identifier in identifiers:
+                raise ValueError(f"Duplicate resource ID: {identifier}")
+            identifiers.add(identifier)
+        channels: set[tuple[str, int]] = set()
+        for light in self.panel_lights:  # pylint: disable=not-an-iterable
+            if not 1 <= light.field <= count:
+                raise ValueError(f"Panel light field must be in 1..{count}")
+            channel = (light.surface, light.field)
+            if channel in channels:
+                raise ValueError(f"Duplicate panel light: {channel}")
+            channels.add(channel)
+        return self
 
     @model_validator(mode="after")
     def validate_touch_buttons(self) -> DeviceCfg:
@@ -299,6 +347,44 @@ class DeviceCfg(BaseModel):
             if index in indices:
                 raise ValueError(f"Duplicate output in light group {group.id}")
             indices.add(index)
+
+
+class PanelBuzzerCfg(BaseModel):
+    """A single module-wide buzzer, independent of physical touch fields."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    name: str
+    area: str | None = None
+
+    @field_validator("id")
+    @classmethod
+    def validate_id(cls, value: str) -> str:
+        """Reject whitespace-only identifiers before resource creation."""
+        if not value.strip():
+            raise ValueError("Panel buzzer ID must not be blank")
+        return value
+
+
+class PanelLightCfg(BaseModel):
+    """One physical symbol backlight or status indicator; RGB has no readback."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(min_length=1)
+    name: str
+    field: int = Field(strict=True, ge=1)
+    surface: Literal["backlight", "status"]
+    area: str | None = None
+
+    @field_validator("id")
+    @classmethod
+    def validate_id(cls, value: str) -> str:
+        """Reject whitespace-only identifiers before resource creation."""
+        if not value.strip():
+            raise ValueError("Panel light ID must not be blank")
+        return value
 
 
 class TouchButtonCfg(PlatformCfg):

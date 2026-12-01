@@ -3,6 +3,10 @@ devices:
   - can_id: 0x1f3e
     model: 8
     name: Study M-DOT-4
+    # One module-wide buzzer; independent of touch inputs and LED resources.
+    panel_buzzers:
+      - id: buzzer
+        name: Study buzzer
     touch_buttons:
       - id: button1
         name: Study button 1
@@ -18,3 +22,38 @@ devices:
       - id: button4
         name: Study button 4
         states: [binout.4]
+    # Keep both global panel brightness values at 100% for independent RGB levels.
+    # These are separate from physical touch-button input resources.
+    panel_lights:
+      - id: symbol1
+        name: Study symbol 1
+        field: 1
+        surface: backlight
+      - id: status1
+        name: Study status 1
+        field: 1
+        surface: status
+      - id: symbol2
+        name: Study symbol 2
+        field: 2
+        surface: backlight
+      - id: status2
+        name: Study status 2
+        field: 2
+        surface: status
+      - id: symbol3
+        name: Study symbol 3
+        field: 3
+        surface: backlight
+      - id: status3
+        name: Study status 3
+        field: 3
+        surface: status
+      - id: symbol4
+        name: Study symbol 4
+        field: 4
+        surface: backlight
+      - id: status4
+        name: Study status 4
+        field: 4
+        surface: status
