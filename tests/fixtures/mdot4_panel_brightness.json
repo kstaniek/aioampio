@@ -1,0 +1,638 @@
+{
+  "model": 8,
+  "can_id": 7998,
+  "capture_date": "2026-12-01",
+  "source": "Receive-only Waveshare capture of configurator rule Test execution. PCB and firmware unknown.",
+  "capture_file": "ampio-panel-1f3e-config-20261201-130522.jsonl",
+  "user_rule": "Set symbol backlight and status brightness to 100 percent.",
+  "interpretation": {
+    "prefix": "0c07",
+    "asserted_trigger_state": "03",
+    "released_trigger_state": "00",
+    "action": "b0",
+    "values": "First byte: symbol backlight percent; second byte: status indicator percent. First role confirmed by 20/20 to 100/20 symbol brightening, second by 100/100 to 100/0 extinguishing the enabled blue status indicator while its reported output bit remained on.",
+    "scope": "Panel-level action with no field mask."
+  },
+  "commands": [
+    {
+      "elapsed": 0.0,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 0.0,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 0.000165,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 0.00031,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 0.000405,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.248025,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 0.248025,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 0.248149,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 0.248227,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 0.248272,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 3.415793,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 3.415793,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 3.415894,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 3.415946,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 3.415989,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 3.52576,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 3.52576,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 3.525875,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 3.525934,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 3.526004,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 4.491705,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 4.491705,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 4.49187,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 4.491966,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 4.492024,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 4.663735,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 4.663735,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 4.663834,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 4.663889,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 4.663933,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 5.567267,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 5.567267,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 5.567388,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 5.567455,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 5.567508,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 5.873752,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 5.873752,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 5.873867,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 5.87394,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 5.873998,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 11.223614,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 11.223614,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 11.223715,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 11.223777,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 11.223837,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 11.413855,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 11.413855,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 11.413949,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 11.413995,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 11.414036,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 14.620638,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 14.620638,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 14.620753,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 14.620807,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 14.620866,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 14.789958,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 14.789958,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 14.790083,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 14.790199,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 14.790287,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 16.504465,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 16.504465,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 16.504569,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 16.504629,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 16.504683,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 16.673957,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 16.673957,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 16.674081,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 16.674174,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 16.674239,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 24.735945,
+      "payload": "0c0703b00064",
+      "frames": [
+        {
+          "elapsed": 24.735945,
+          "can_id": 251658240,
+          "data": "00001f3e1600032a"
+        },
+        {
+          "elapsed": 24.736128,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 24.736249,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 24.736328,
+          "can_id": 251658240,
+          "data": "00001f3e16030064"
+        }
+      ]
+    },
+    {
+      "elapsed": 25.017942,
+      "payload": "0c0700b00064",
+      "frames": [
+        {
+          "elapsed": 25.017942,
+          "can_id": 251658240,
+          "data": "00001f3e16000327"
+        },
+        {
+          "elapsed": 25.018076,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 25.018212,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 25.018279,
+          "can_id": 251658240,
+          "data": "00001f3e16030064"
+        }
+      ]
+    },
+    {
+      "elapsed": 26.482324,
+      "payload": "0c0703b00064",
+      "frames": [
+        {
+          "elapsed": 26.482324,
+          "can_id": 251658240,
+          "data": "00001f3e1600032a"
+        },
+        {
+          "elapsed": 26.482399,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 26.482464,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 26.482525,
+          "can_id": 251658240,
+          "data": "00001f3e16030064"
+        }
+      ]
+    },
+    {
+      "elapsed": 26.483014,
+      "payload": "0c0700b00064",
+      "frames": [
+        {
+          "elapsed": 26.483014,
+          "can_id": 251658240,
+          "data": "00001f3e16000327"
+        },
+        {
+          "elapsed": 26.483083,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 26.483162,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 26.48322,
+          "can_id": 251658240,
+          "data": "00001f3e16030064"
+        }
+      ]
+    },
+    {
+      "elapsed": 28.915937,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 28.915937,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 28.916042,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 28.916156,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 28.916208,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 29.076299,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 29.076299,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 29.076429,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 29.076512,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 29.076593,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 33.132647,
+      "payload": "0c0703b06464",
+      "frames": [
+        {
+          "elapsed": 33.132647,
+          "can_id": 251658240,
+          "data": "00001f3e1600038e"
+        },
+        {
+          "elapsed": 33.132821,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 33.132905,
+          "can_id": 251658240,
+          "data": "00001f3e160203b0"
+        },
+        {
+          "elapsed": 33.132978,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    },
+    {
+      "elapsed": 33.259785,
+      "payload": "0c0700b06464",
+      "frames": [
+        {
+          "elapsed": 33.259785,
+          "can_id": 251658240,
+          "data": "00001f3e1600038b"
+        },
+        {
+          "elapsed": 33.259949,
+          "can_id": 251658240,
+          "data": "00001f3e16010c07"
+        },
+        {
+          "elapsed": 33.260024,
+          "can_id": 251658240,
+          "data": "00001f3e160200b0"
+        },
+        {
+          "elapsed": 33.260112,
+          "can_id": 251658240,
+          "data": "00001f3e16036464"
+        }
+      ]
+    }
+  ],
+  "user_variants": "User reported executing several variants; individual percentage channel order is not yet confirmed.",
+  "manual_tests": [
+    {
+      "source": "Direct live command sent by examples.example_panel_brightness; user visual confirmation. This is separate from the captured configurator commands.",
+      "payload": "0c0703b01414",
+      "first_percent": 20,
+      "second_percent": 20,
+      "visually_confirmed": true,
+      "observation": "User confirmed that white symbols 1, 3 and 4 dimmed. Symbol 2 remained off.",
+      "scope": "Panel 0x1F3E only; PCB and firmware unknown."
+    },
+    {
+      "source": "Direct live command from examples.example_panel_brightness; user visual confirmation.",
+      "payload": "0c0703b06414",
+      "first_percent": 100,
+      "second_percent": 20,
+      "visually_confirmed": true,
+      "observation": "User confirmed that white symbols 1, 3 and 4 returned to full brightness and symbol 2 remained off. Only the first value changed from the prior 20/20 test."
+    },
+    {
+      "source": "Direct live command from examples.example_panel_brightness; user visual observation.",
+      "payload": "0c0703b06464",
+      "first_percent": 100,
+      "second_percent": 100,
+      "visually_confirmed": false,
+      "precondition": "Status indicator 2 was enabled blue with the second brightness byte at 20%.",
+      "observation": "User did not see a brightness difference after changing only the second byte from 20 to 100. This does not establish its role."
+    },
+    {
+      "source": "Direct live command from examples.example_panel_brightness; user visual confirmation.",
+      "payload": "0c0703b06400",
+      "backlight_percent": 100,
+      "status_percent": 0,
+      "visually_confirmed": true,
+      "precondition": "Status indicator 2 was enabled blue at 100/100.",
+      "observation": "User confirmed that the blue status indicator went dark. The script observed FE0F000000020000 after the brightness command, so the output remained logically on.",
+      "post_send_panel_frame": "fe0f000000020000"
+    }
+  ],
+  "cleanup": {
+    "brightness_restore_command_sent": "0c0703b06464",
+    "backlight_percent": 100,
+    "status_percent": 100,
+    "status_indicator_2_off_command_sent": "30f90001",
+    "post_off_panel_frame": "fe0f000000000000",
+    "monitoring_stopped": true,
+    "observation_scope": "Restore and cleanup sends completed. The panel output-off broadcast was observed; no new visual confirmation was requested for cleanup."
+  }
+}

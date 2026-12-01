@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+## 2.6.0
+
+- Add explicitly configured M-DOT-4 symbol and status RGB light resources.
+  Address each surface and field independently; implement relative brightness
+  by scaling its RGB channels. Keep global symbol/status brightness as an
+  explicit separate operation and follow status output power feedback without
+  inventing RGB or brightness readback. Preserve touch inputs and ordinary lights.
+- Add one module-wide buzzer resource with tones 1-32, real-second durations,
+  and explicit OFF. Use the simple command audibly confirmed on panel `0x1F3E`:
+  each duration byte counts 10 ms and caps a native tone at 2.55 seconds.
+  Renew finite commands for longer playback, cancel renewals on replacement,
+  stop, removal, or disconnect, and mark partial failures unknown. Exclude the
+  native sequence format that was silent in physical tests.
+- Serialize complete LED and buzzer transactions through the same destination
+  lock. Initialization and reconnect send no panel output commands. Keep
+  commanded state distinct from hardware feedback.
+- Include complete touch-panel configuration, LED mirroring and brightness
+  examples, Designer captures, and human acceptance results. Validate RGB colors
+  and relative brightness on field 2, one-second timing, continuous ten-second
+  buzzer playback, and a 1-32 tone sweep. Some tones were quiet or inaudible;
+  no instrumented timing or uniform-volume claim is made. Other panel models
+  remain unsupported.
+
 ## 2.5.0
 
 - Add explicit read-only M-DOT-4 touch-button resources and a

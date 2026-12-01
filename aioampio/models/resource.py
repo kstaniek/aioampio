@@ -20,3 +20,5 @@ class ResourceTypes(Enum):
     VALVE = "valve"
     CLIMATE = "climate"
     TOUCH_BUTTON = "touch_button"
+    PANEL_LIGHT = "panel_light"
+    PANEL_BUZZER = "panel_buzzer"

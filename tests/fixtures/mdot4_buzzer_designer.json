@@ -1,0 +1,113 @@
+{
+  "model": 8,
+  "can_id": 7998,
+  "test_date": "2026-12-01",
+  "source": "Receive-only capture of the user-triggered Ampio Designer buzzer test; separate from library-generated frames.",
+  "user_parameters": {
+    "tone": 6,
+    "seconds": 25.5,
+    "available_tones": [
+      1,
+      32
+    ],
+    "available_seconds": [
+      0.1,
+      25.5
+    ]
+  },
+  "logical_payloads": [
+    "0c0703700106ff",
+    "0c0700700106ff"
+  ],
+  "frames": [
+    {
+      "at": "2026-12-01T13:08:58.166608+00:00",
+      "timestamp": 1796130538.1665947,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e1600048c",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.166796+00:00",
+      "timestamp": 1796130538.1667817,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e16010c07",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.166887+00:00",
+      "timestamp": 1796130538.1668746,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e16020370",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.166982+00:00",
+      "timestamp": 1796130538.1669712,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e16030106",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.167103+00:00",
+      "timestamp": 1796130538.167084,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e1604ff",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.322422+00:00",
+      "timestamp": 1796130538.3223722,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e16000489",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.322704+00:00",
+      "timestamp": 1796130538.322676,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e16010c07",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.322887+00:00",
+      "timestamp": 1796130538.3228626,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e16020070",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.323061+00:00",
+      "timestamp": 1796130538.3230379,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e16030106",
+      "direction": "to_panel"
+    },
+    {
+      "at": "2026-12-01T13:08:58.323330+00:00",
+      "timestamp": 1796130538.3233037,
+      "can_id": 251658240,
+      "extended": true,
+      "data": "00001f3e1604ff",
+      "direction": "to_panel"
+    }
+  ],
+  "notes": [
+    "The second command followed approximately 155 ms after the first and changes trigger 03 to 00.",
+    "The capture does not establish audible duration or acknowledge the buzzer.",
+    "User subsequently reported miscalibrated physical duration; Designer display scaling is not yet a measured hardware time base.",
+    "A subsequent audible calibration confirmed byte 100 lasts approximately one real second; the API uses real seconds rather than the Designer display scale."
+  ],
+  "designer_display_time_unit_seconds": 0.1,
+  "physical_time_unit_seconds": 0.01,
+  "api_seconds_for_captured_on": 2.55
+}

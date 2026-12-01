@@ -45,6 +45,8 @@ from aioampio.controllers.texts import TextsController
 from aioampio.controllers.floors import FloorsController
 from aioampio.controllers.valves import ValvesController
 from aioampio.controllers.touch_buttons import TouchButtonsController
+from aioampio.controllers.panel_lights import PanelLightsController
+from aioampio.controllers.panel_buzzers import PanelBuzzersController
 
 from .controllers.lights import LightsController
 from .controllers.devices import DevicesController
@@ -104,6 +106,9 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._valves = ValvesController(self)
         self._climates = ClimatesController(self)
         self._touch_buttons = TouchButtonsController(self)
+        self._panel_lights = PanelLightsController(self)
+        self._panel_buzzers = PanelBuzzersController(self)
+        self._panel_command_locks: dict[str, asyncio.Lock] = {}
 
         self._whitelist: set[int] = set()
         self._module_traffic = ModuleTraffic(())
@@ -223,6 +228,8 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             self._valves.initialize(),
             self._climates.initialize(),
             self._touch_buttons.initialize(),
+            self._panel_lights.initialize(),
+            self._panel_buzzers.initialize(),
         )
 
     async def start(self) -> None:
@@ -254,7 +261,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._stop_event.set()
         self._reconnect_now.set()
         try:
-            await self._touch_buttons.reset()
+            await self._reset_panel_resources()
             if self._transport is not None:
                 self._transport.cancel()
                 with suppress(asyncio.CancelledError):
@@ -263,13 +270,19 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             self.logger.exception("Bridge transport failed during shutdown")
         finally:
             await self._stop_rx_workers()
-            await self._touch_buttons.reset()
+            await self._reset_panel_resources()
             if self._bus is not None:
                 await self._teardown_session(self._bus, None)
             self._clear_connect_state()
             self._transport = None
             await self._transition_state(ConnectionState.STOPPED)
         self.logger.info("Bridge stopped")
+
+    async def _reset_panel_resources(self) -> None:
+        """Clear panel state and pending timers at every session boundary."""
+        await self._touch_buttons.reset()
+        await self._panel_lights.reset()
+        await self._panel_buzzers.reset()
 
     # --- State Machine Methods ----------------------------------------------
 
@@ -535,6 +548,20 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         return self._touch_buttons
 
     @property
+    def panel_lights(self) -> PanelLightsController:
+        """Return individually addressed panel symbols and status indicators."""
+        return self._panel_lights
+
+    @property
+    def panel_buzzers(self) -> PanelBuzzersController:
+        """Return module-wide buzzers with finite playback and explicit stop."""
+        return self._panel_buzzers
+
+    def panel_command_lock(self, owner_id: str) -> asyncio.Lock:
+        """Share a destination's assembly buffer across panel action controllers."""
+        return self._panel_command_locks.setdefault(owner_id, asyncio.Lock())
+
+    @property
     def config(self) -> AmpioConfig:
         """Return the current configuration."""
         return self._config
@@ -671,7 +698,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
                     batch_size = 0
                     batch_started = time.monotonic()
         finally:
-            await self._touch_buttons.reset()
+            await self._reset_panel_resources()
             self._connected_evt.clear()
             self._reconnect_now.set()
             if self._connection_state == ConnectionState.CONNECTED:
@@ -679,7 +706,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             try:
                 await self._stop_rx_workers()
             finally:
-                await self._touch_buttons.reset()
+                await self._reset_panel_resources()
                 await self._teardown_session(bus, notifier)
                 self._clear_connect_state()
                 while not self._proc_queue.empty():

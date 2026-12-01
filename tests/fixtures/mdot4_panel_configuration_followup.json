@@ -1,0 +1,376 @@
+{
+  "model": 8,
+  "can_id": 7998,
+  "capture_date": "2026-12-01",
+  "source": "Receive-only Waveshare capture. Configuration and output commands originated outside this monitor. PCB and firmware unknown.",
+  "baseline_fixture": "mdot4_panel_configuration.json",
+  "configuration_change": {
+    "time": "2026-12-01T11:30:54.653405+01:00",
+    "setting_name": "User reported adding a condition setting symbol backlight and status indicator brightness to 100 percent. Exact byte encoding and condition execution are unverified.",
+    "differences": [
+      {
+        "offset": 22,
+        "before": 0,
+        "after": 1
+      },
+      {
+        "offset": 23,
+        "before": 0,
+        "after": 100
+      }
+    ]
+  },
+  "user_observation": "The user reported that the whole panel was dark. There is no separate brightness configuration control; the user instead added a condition setting backlight and status brightness to 100 percent.",
+  "transfer": {
+    "function": "0c",
+    "header_hex": "0000",
+    "parameter_data_hex": "8cffffff0000ff01010101020f0000000000000f000101640f000000000000000000000000000000960a0a960a0affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "footer_hex": "5823",
+    "footer_interpretation": "Matches unsigned sum of 128 parameter bytes, modulo 65536, encoded big-endian. Both captured configurations match; broader protocol applicability unverified.",
+    "panel_reply_hex": "0f00",
+    "panel_reply_meaning": "Unknown.",
+    "final_command_hex": "00001f3e0cff"
+  },
+  "frames": [
+    {
+      "elapsed": 0.0,
+      "can_id": 251658240,
+      "data": "00001f3e0c000000"
+    },
+    {
+      "elapsed": 0.000208,
+      "can_id": 251658240,
+      "data": "00001f3e0c018cff"
+    },
+    {
+      "elapsed": 0.000348,
+      "can_id": 251658240,
+      "data": "00001f3e0c02ffff"
+    },
+    {
+      "elapsed": 0.00041,
+      "can_id": 251658240,
+      "data": "00001f3e0c030000"
+    },
+    {
+      "elapsed": 0.000476,
+      "can_id": 251658240,
+      "data": "00001f3e0c04ff01"
+    },
+    {
+      "elapsed": 0.000548,
+      "can_id": 251658240,
+      "data": "00001f3e0c050101"
+    },
+    {
+      "elapsed": 0.000628,
+      "can_id": 251658240,
+      "data": "00001f3e0c060102"
+    },
+    {
+      "elapsed": 0.000682,
+      "can_id": 251658240,
+      "data": "00001f3e0c070f00"
+    },
+    {
+      "elapsed": 0.000731,
+      "can_id": 251658240,
+      "data": "00001f3e0c080000"
+    },
+    {
+      "elapsed": 0.000783,
+      "can_id": 251658240,
+      "data": "00001f3e0c090000"
+    },
+    {
+      "elapsed": 0.000832,
+      "can_id": 251658240,
+      "data": "00001f3e0c0a000f"
+    },
+    {
+      "elapsed": 0.000881,
+      "can_id": 251658240,
+      "data": "00001f3e0c0b0001"
+    },
+    {
+      "elapsed": 0.000928,
+      "can_id": 251658240,
+      "data": "00001f3e0c0c0164"
+    },
+    {
+      "elapsed": 0.000976,
+      "can_id": 251658240,
+      "data": "00001f3e0c0d0f00"
+    },
+    {
+      "elapsed": 0.001023,
+      "can_id": 251658240,
+      "data": "00001f3e0c0e0000"
+    },
+    {
+      "elapsed": 0.001078,
+      "can_id": 251658240,
+      "data": "00001f3e0c0f0000"
+    },
+    {
+      "elapsed": 0.001126,
+      "can_id": 251658240,
+      "data": "00001f3e0c100000"
+    },
+    {
+      "elapsed": 0.001173,
+      "can_id": 251658240,
+      "data": "00001f3e0c110000"
+    },
+    {
+      "elapsed": 0.001218,
+      "can_id": 251658240,
+      "data": "00001f3e0c120000"
+    },
+    {
+      "elapsed": 0.001265,
+      "can_id": 251658240,
+      "data": "00001f3e0c130000"
+    },
+    {
+      "elapsed": 0.001312,
+      "can_id": 251658240,
+      "data": "00001f3e0c140000"
+    },
+    {
+      "elapsed": 0.00136,
+      "can_id": 251658240,
+      "data": "00001f3e0c15960a"
+    },
+    {
+      "elapsed": 0.001422,
+      "can_id": 251658240,
+      "data": "00001f3e0c160a96"
+    },
+    {
+      "elapsed": 0.001514,
+      "can_id": 251658240,
+      "data": "00001f3e0c170a0a"
+    },
+    {
+      "elapsed": 0.001617,
+      "can_id": 251658240,
+      "data": "00001f3e0c18ffff"
+    },
+    {
+      "elapsed": 0.001698,
+      "can_id": 251658240,
+      "data": "00001f3e0c19ffff"
+    },
+    {
+      "elapsed": 0.001772,
+      "can_id": 251658240,
+      "data": "00001f3e0c1affff"
+    },
+    {
+      "elapsed": 0.00185,
+      "can_id": 251658240,
+      "data": "00001f3e0c1bffff"
+    },
+    {
+      "elapsed": 0.00195,
+      "can_id": 251658240,
+      "data": "00001f3e0c1cffff"
+    },
+    {
+      "elapsed": 0.002038,
+      "can_id": 251658240,
+      "data": "00001f3e0c1dffff"
+    },
+    {
+      "elapsed": 0.002122,
+      "can_id": 251658240,
+      "data": "00001f3e0c1effff"
+    },
+    {
+      "elapsed": 0.002207,
+      "can_id": 251658240,
+      "data": "00001f3e0c1fffff"
+    },
+    {
+      "elapsed": 0.002283,
+      "can_id": 251658240,
+      "data": "00001f3e0c20ffff"
+    },
+    {
+      "elapsed": 0.00239,
+      "can_id": 251658240,
+      "data": "00001f3e0c21ffff"
+    },
+    {
+      "elapsed": 0.002482,
+      "can_id": 251658240,
+      "data": "00001f3e0c22ffff"
+    },
+    {
+      "elapsed": 0.002565,
+      "can_id": 251658240,
+      "data": "00001f3e0c23ffff"
+    },
+    {
+      "elapsed": 0.002674,
+      "can_id": 251658240,
+      "data": "00001f3e0c24ffff"
+    },
+    {
+      "elapsed": 0.002743,
+      "can_id": 251658240,
+      "data": "00001f3e0c25ffff"
+    },
+    {
+      "elapsed": 0.002823,
+      "can_id": 251658240,
+      "data": "00001f3e0c26ffff"
+    },
+    {
+      "elapsed": 0.00289,
+      "can_id": 251658240,
+      "data": "00001f3e0c27ffff"
+    },
+    {
+      "elapsed": 0.002953,
+      "can_id": 251658240,
+      "data": "00001f3e0c28ffff"
+    },
+    {
+      "elapsed": 0.003016,
+      "can_id": 251658240,
+      "data": "00001f3e0c29ffff"
+    },
+    {
+      "elapsed": 0.003085,
+      "can_id": 251658240,
+      "data": "00001f3e0c2affff"
+    },
+    {
+      "elapsed": 0.003142,
+      "can_id": 251658240,
+      "data": "00001f3e0c2bffff"
+    },
+    {
+      "elapsed": 0.003213,
+      "can_id": 251658240,
+      "data": "00001f3e0c2cffff"
+    },
+    {
+      "elapsed": 0.003283,
+      "can_id": 251658240,
+      "data": "00001f3e0c2dffff"
+    },
+    {
+      "elapsed": 0.003349,
+      "can_id": 251658240,
+      "data": "00001f3e0c2effff"
+    },
+    {
+      "elapsed": 0.191175,
+      "can_id": 251658240,
+      "data": "00001f3e0c2fffff"
+    },
+    {
+      "elapsed": 0.191309,
+      "can_id": 251658240,
+      "data": "00001f3e0c30ffff"
+    },
+    {
+      "elapsed": 0.191384,
+      "can_id": 251658240,
+      "data": "00001f3e0c31ffff"
+    },
+    {
+      "elapsed": 0.191451,
+      "can_id": 251658240,
+      "data": "00001f3e0c32ffff"
+    },
+    {
+      "elapsed": 0.191512,
+      "can_id": 251658240,
+      "data": "00001f3e0c33ffff"
+    },
+    {
+      "elapsed": 0.191603,
+      "can_id": 251658240,
+      "data": "00001f3e0c34ffff"
+    },
+    {
+      "elapsed": 0.191676,
+      "can_id": 251658240,
+      "data": "00001f3e0c35ffff"
+    },
+    {
+      "elapsed": 0.191746,
+      "can_id": 251658240,
+      "data": "00001f3e0c36ffff"
+    },
+    {
+      "elapsed": 0.191824,
+      "can_id": 251658240,
+      "data": "00001f3e0c37ffff"
+    },
+    {
+      "elapsed": 0.191894,
+      "can_id": 251658240,
+      "data": "00001f3e0c38ffff"
+    },
+    {
+      "elapsed": 0.191958,
+      "can_id": 251658240,
+      "data": "00001f3e0c39ffff"
+    },
+    {
+      "elapsed": 0.192027,
+      "can_id": 251658240,
+      "data": "00001f3e0c3affff"
+    },
+    {
+      "elapsed": 0.192092,
+      "can_id": 251658240,
+      "data": "00001f3e0c3bffff"
+    },
+    {
+      "elapsed": 0.192175,
+      "can_id": 251658240,
+      "data": "00001f3e0c3cffff"
+    },
+    {
+      "elapsed": 0.192258,
+      "can_id": 251658240,
+      "data": "00001f3e0c3dffff"
+    },
+    {
+      "elapsed": 0.192338,
+      "can_id": 251658240,
+      "data": "00001f3e0c3effff"
+    },
+    {
+      "elapsed": 0.19245,
+      "can_id": 251658240,
+      "data": "00001f3e0c3fffff"
+    },
+    {
+      "elapsed": 0.192622,
+      "can_id": 251658240,
+      "data": "00001f3e0c40ffff"
+    },
+    {
+      "elapsed": 0.192707,
+      "can_id": 251658240,
+      "data": "00001f3e0c415823"
+    },
+    {
+      "elapsed": 0.192922,
+      "can_id": 7998,
+      "data": "0f00"
+    },
+    {
+      "elapsed": 0.193094,
+      "can_id": 251658240,
+      "data": "00001f3e0cff"
+    }
+  ]
+}
