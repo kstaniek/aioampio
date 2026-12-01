@@ -41,7 +41,11 @@ devices:
 
 | CAN model | DeviceType | Physical fields |
 | --- | --- | --- |
+| 33 | MDOT2 | 2 (since 2.7.0) |
 | 8 | MDOT4 | 4 |
+| 32 | MDOT6 | 6 (since 2.7.0) |
+| 11 | MDOT9 | 9 (since 2.7.0) |
+| 27 | MDOT15 | 15 (since 2.7.0) |
 
 Model IDs follow [Ampio's device catalog](https://github.com/ampio-com/node-red-contrib-ampio/blob/master/ampioin/db/devtypes.json).
 The initial supported model is M-DOT-4. On 2026-12-01, a receive-only capture
@@ -112,6 +116,47 @@ sensors may observe the same input under a different ID.
 Home Assistant consumers can adapt `BUTTON_EVENT` to an event entity with
 these four event types. That adapter belongs in `hacs-ampio`; this library
 does not import Home Assistant or automatically create its entities.
+
+#### M-DOT-2, M-DOT-6 and M-DOT-9 (2.7.0)
+
+Models 33 (`MDOT2`), 32 (`MDOT6`) and 11 (`MDOT9`) use the same explicitly
+configured touch, panel-light and buzzer APIs as M-DOT-4 and M-DOT-15.
+Their physical field limits are 2, 6 and 9 respectively. A touch input uses
+`binout.N`; each field can expose independent `backlight` and `status` RGB
+resources, and each module can expose one buzzer. All four gesture types
+(press, release, long press and double press) are available.
+See [`examples/touch_panels.yaml`](examples/touch_panels.yaml) for each model's
+last physical field. LCD content is outside these APIs.
+
+Model IDs follow the Ampio catalog linked above. Field counts and physical
+features follow the [M-DOT-2](https://help.ampio.com/en/modules/m-dot-2/),
+[M-DOT-6](https://help.ampio.com/en/modules/m-dot-6/) and
+[M-DOT-9](https://help.ampio.com/en/modules/m-dot-9/) manuals.
+Automated tests cover all configured inputs, independent status feedback,
+gestures, terminal-field LED masks, power indices, buzzer commands and field
+bounds for all five supported models. These use synthetic frames and mocked
+transmission; physical acceptance on M-DOT-2/6/9 remains pending.
+
+#### M-DOT-15 / M-DOT-15LCD (2.7.0)
+
+Model 27 is `DeviceType.MDOT15`. It supports explicitly configured touch
+inputs `binout.1` through `binout.15`, two independent RGB light surfaces per
+field, and one module-wide buzzer through the existing panel APIs. Use the
+same gesture thresholds as M-DOT-4. Field 10 uses `binout.10`, LED mask
+`0x000200` and status power index 9; status feedback is `binout.34`.
+Field 15 uses mask `0x004000`, status index 14 and feedback `binout.39`.
+Fields 0 and 16 are rejected before connecting. M-DOT-4 remains limited to
+its four physical fields. See [`examples/mdot15.yaml`](examples/mdot15.yaml).
+
+Ampio's [device catalog](https://github.com/ampio-com/node-red-contrib-ampio/blob/master/ampioin/db/devtypes.json)
+identifies model 27 as M-DOT-15LCD. The
+[M-DOT-15 manual](https://help.ampio.com/en/modules/m-dot-15/) documents fifteen
+touch fields, RGB symbol backlights, status LEDs and a buzzer. This extension
+uses the existing M-DOT command formats and input/output bit mapping.
+Tests cover synthetic broadcasts, gestures, high-field masks and encoded
+commands; no M-DOT-15 hardware capture or physical LED/buzzer acceptance has
+been performed. The physical evidence below applies to M-DOT-4 only.
+LCD display content is outside this extension.
 
 #### Panel RGB light resources (2.6.0)
 

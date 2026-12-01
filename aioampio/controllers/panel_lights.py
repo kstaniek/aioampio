@@ -1,4 +1,4 @@
-"""Control separately addressed RGB lights on verified touch-panel models."""
+"""Control separately addressed RGB lights on supported touch-panel models."""
 
 from __future__ import annotations
 

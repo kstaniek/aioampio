@@ -1,0 +1,70 @@
+---
+# Requires aioampio 2.7.0 / hacs-ampio 0.12.0.
+# Replace sample CAN IDs with actual module addresses.
+devices:
+- can_id: 4097
+  model: 33
+  name: M-DOT-2
+  touch_buttons:
+  - id: button2
+    name: Button 2
+    states:
+    - binout.2
+    long_press_ms: 800
+    double_press_ms: 400
+  panel_lights:
+  - id: backlight2
+    name: backlight 2
+    field: 2
+    surface: backlight
+  - id: status2
+    name: status 2
+    field: 2
+    surface: status
+  panel_buzzers:
+  - id: buzzer
+    name: Buzzer
+- can_id: 4098
+  model: 32
+  name: M-DOT-6
+  touch_buttons:
+  - id: button6
+    name: Button 6
+    states:
+    - binout.6
+    long_press_ms: 800
+    double_press_ms: 400
+  panel_lights:
+  - id: backlight6
+    name: backlight 6
+    field: 6
+    surface: backlight
+  - id: status6
+    name: status 6
+    field: 6
+    surface: status
+  panel_buzzers:
+  - id: buzzer
+    name: Buzzer
+- can_id: 4099
+  model: 11
+  name: M-DOT-9
+  touch_buttons:
+  - id: button9
+    name: Button 9
+    states:
+    - binout.9
+    long_press_ms: 800
+    double_press_ms: 400
+  panel_lights:
+  - id: backlight9
+    name: backlight 9
+    field: 9
+    surface: backlight
+  - id: status9
+    name: status 9
+    field: 9
+    surface: status
+  panel_buzzers:
+  - id: buzzer
+    name: Buzzer

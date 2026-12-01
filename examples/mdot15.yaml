@@ -1,0 +1,25 @@
+---
+# Requires aioampio 2.7.0. Replace the CAN ID with your panel's actual address.
+devices:
+  - can_id: 0x21e1
+    name: Panel Salon
+    model: 27
+    area: Salon
+    touch_buttons:
+      - id: button10
+        name: Przycisk 10
+        states: [binout.10]
+        long_press_ms: 800
+        double_press_ms: 400
+    panel_lights:
+      - id: symbol10
+        name: Podświetlenie przycisku 10
+        field: 10
+        surface: backlight
+      - id: status10
+        name: Status przycisku 10
+        field: 10
+        surface: status
+    panel_buzzers:
+      - id: buzzer
+        name: Buzzer
