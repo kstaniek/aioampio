@@ -25,6 +25,8 @@ def _discover_backends() -> set[str]:
 
         backends = getattr(_can_iface, "BACKENDS", None)
         if isinstance(backends, dict):
+            # Register the bundled backend for source and editable consumers too.
+            backends.setdefault("ampio_mqtt", ("aioampio.mqtt", "MqttBus"))
             names.update(map(str, backends.keys()))
     except Exception:  # pylint: disable=broad-except
         pass

@@ -17,6 +17,7 @@ classifiers = [
 dependencies = [
   "python-can",
   "can-waveshare",
+  "paho-mqtt==2.1.0",
   "pydantic>=2.6",
   "dacite",
   "PyYAML>=6.0.1",
@@ -25,7 +26,7 @@ description = "Python module to talk to Ampio devices."
 license = {text = "Apache-2.0"}
 readme = "README.md"
 requires-python = ">=3.12"
-version = "2.7.0"
+version = "2.8.0"
 
 [project.optional-dependencies]
 test = [
@@ -41,6 +42,9 @@ test = [
   "ruff==0.14.4",
   "safety==3.7.0",
 ]
+
+[project.entry-points."can.interface"]
+ampio_mqtt = "aioampio.mqtt:MqttBus"
 
 [project.scripts]
 aioampio = "aioampio.cli:main"

@@ -21,6 +21,7 @@ from typing import Any, Literal, Protocol
 # installed python-can plugins.
 CanInterface = Literal[
     "waveshare",
+    "ampio_mqtt",
     "cannelloni",
     "socketcand",
     "socketcan",
