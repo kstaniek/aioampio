@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 2.8.0
+
+- Add a bundled `ampio_mqtt` python-can backend for the native Ampio MQTT
+  hardware bridge. Include broker authentication, verified TLS, configurable
+  receive/send topics, unique clean sessions and a bounded receive queue.
+- Own MQTT frame encoding/decoding and the Paho dependency in the standalone
+  library. Register the backend for published packages and source checkouts;
+  export `MqttBus` and `validate_mqtt_topic` for consumers.
+- Reuse the standard resource controllers, metrics and reconnect loop. Require
+  successful receive subscription, ignore retained/malformed hardware records,
+  publish non-retained QoS 1 commands, and never replay failed-session writes.
+- Test the real client against an independent loopback MQTT peer, including
+  rejected login/subscription, acknowledgment failure, TLS and reconnects.
+  Physical MQTT gateway acceptance remains pending.
+
 ## 2.7.0
 
 - Add M-DOT-2 (model 33), M-DOT-6 (model 32) and M-DOT-9 (model 11) to the

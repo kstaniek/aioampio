@@ -549,6 +549,71 @@ CAN reception uses python-can's notifier thread. Decoding, state updates, and ca
 
 Configure the aioampio logger to control library messages. Bridge and controller loggers are its children, for example aioampio.can0 and aioampio.can0.light. Replace old aioampio[can0] logging overrides with aioampio or aioampio.can0.
 
+## Native Ampio MQTT transport (2.8.0)
+
+The library includes a `python-can` backend named `ampio_mqtt`. It connects
+straight to the Ampio MQTT hardware bridge and uses the same controllers,
+configuration, decoder, traffic metrics and reconnect loop as direct CAN.
+No Home Assistant dependency or integration-side backend registration is needed.
+
+```python
+import os
+from aioampio import AmpioBridge
+
+bridge = AmpioBridge(
+    configuration,
+    interface="ampio_mqtt",
+    channel="hw/in",
+    host="ampio.local",
+    port=1883,
+    username=os.environ.get("AMPIO_MQTT_USERNAME", ""),
+    password=os.environ.get("AMPIO_MQTT_PASSWORD", ""),
+    tls=False,
+    send_topic="hw/out",
+    ignore_config=True,
+)
+try:
+    await bridge.initialize()
+    await bridge.start()
+    if not await bridge.wait_connected(timeout=10):
+        raise TimeoutError("Ampio MQTT connection failed")
+    # Use the normal resource controllers here.
+finally:
+    await bridge.stop()
+```
+
+The broker account needs read access to the receive topic and write access to
+`hw/out` (or its configured replacement). Ampio accounts restricted to the
+object API may not have hardware-topic access. Topics must be distinct,
+explicit MQTT topics without wildcards. `validate_mqtt_topic()` is exported
+for consumers that validate settings before opening a connection.
+Set `tls=True` and the broker's TLS port (commonly `8883`) to verify its
+certificate and hostname against the system trust store. Each session uses
+a fresh unique client ID and a clean MQTT 3.1.1 session.
+
+The native bridge uses ASCII hexadecimal records. Receive records contain
+`length:u8 + CAN ID:be32 + data`, where length is four plus the data length.
+Transmit records contain `02 + (80 | DLC) + CAN ID:be32 + data`. These are
+physical extended CAN frames; the normal controllers already perform Ampio
+addressing and fragmentation. The backend does not wrap frames again through
+`ampio/to/<target>/raw`. See the
+[hardware bridge evidence](https://github.com/kstaniek/rust-ampio-discovery/blob/main/docs/mqtt.md).
+
+A connection is ready only after the broker accepts the login and receive
+subscription. Startup and reconnect publish no device commands. Live receive
+frames feed the standard decoder; retained records, non-CAN hardware messages,
+and malformed frames are ignored. Receive overflow ends the session rather
+than hiding a lost input transition. Network and broker operations run outside
+the caller's asyncio event loop.
+
+Commands use QoS 1, are never retained, and wait for broker acknowledgment.
+That acknowledgment establishes broker receipt only, not CAN delivery or
+physical module acceptance. A failed or unacknowledged write ends the session;
+aioampio reconnects with a new client and does not replay pending commands.
+The loopback broker tests cover encoding, authentication and subscription
+rejection, acknowledged and uncertain writes, retained-message exclusion,
+TLS rejection, reconnect and cleanup. Physical MQTT gateway acceptance is pending.
+
 ## Command line
 
 The CLI validates configuration or starts a receive-only bridge. It does not send actuator commands.
