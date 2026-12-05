@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 2.9.0 — 2026-12-05
+
+- Bundle the read-only discovery API as `DiscoveryScanner` and `DiscoveryOptions`.
+  Identify CAN addresses, module names, PCB/protocol revisions, and supported
+  function counts through the existing transport without the standalone CLI.
+- Include legacy and F22 metadata decoding, bounded requests, and regression
+  fixtures. Exclude configuration writes, flash transfers, and native conditions.
+- Allow explicitly configured wired binary inputs to use the existing button
+  gesture controller, retaining physical press/release snapshots and local
+  long/double-press recognition. Preserve model-specific M-DOT field limits.
+- Keep the library independent of Home Assistant. HA 2026.12 event names and
+  optional Satel motion event companions are integration-level features.
+
 ## 2.8.0
 
 - Add a bundled `ampio_mqtt` python-can backend for the native Ampio MQTT

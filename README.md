@@ -17,6 +17,61 @@ Assistant imports in a fresh interpreter while initializing the library.
 
 ## Version 2
 
+### Read-only module discovery (2.9.0 candidate)
+
+`DiscoveryScanner` and `DiscoveryOptions` are public APIs for explicitly scanning
+an independently owned python-can bus. The runtime package includes identity,
+legacy name/Info3 and F22 metadata/function-count decoding. It does not require
+the separate `ampio-discovery` CLI checkout or Home Assistant. Native condition
+and flash transfers are excluded from this API. The caller owns transport setup,
+serialization with other scanners, cancellation and bus shutdown; HA additionally
+enforces an outgoing metadata request allowlist. Scanner defaults are bounded;
+`conditions=True` is rejected. Unknown models, protocol values, raw observations,
+and ambiguous metadata remain visible in the returned inventory.
+
+```python
+from aioampio import DiscoveryOptions, DiscoveryScanner
+
+inventory = DiscoveryScanner(bus, DiscoveryOptions(rounds=2)).run().to_dict()
+```
+
+This is synchronous I/O and belongs in a worker for asynchronous consumers. The
+67 metadata-discovery tests use a virtual bus and recorded decoder vectors, and
+never connect to physical hardware. See `aioampio/discovery/PROVENANCE.md` for the
+source snapshot used for the metadata-only port.
+
+### Wired binary-input button events (2.9.0 candidate)
+
+The local input-event extension permits `touch_buttons` on existing physical
+binary inputs of other known device models, including MROL (model 3). The public
+controller and event payload stay the same as for M-DOT. Configure exactly one
+`binout.1..24` or `bin.1..144` input per resource; these limits describe decoded
+state banks, not a module's physical input count. Keep the actual module mapping.
+M-DOT retains its model-specific field limits and `binout` bindings. Output
+feedback (`binout.25+`), flags, analog states, compound mappings, duplicate event
+inputs, and resource-ID collisions are rejected.
+
+```yaml
+devices:
+  - can_id: 0x196a
+    model: 3
+    name: Blinds module
+    touch_buttons:
+      - id: input1
+        name: Bathroom button
+        states: [binout.1]
+        long_press_ms: 800
+        double_press_ms: 400
+```
+
+The existing receive-only recognizer emits `press`, `release`, `long_press`, and
+`double_press` from boolean state transitions. Input broadcasts must be enabled;
+no command is sent to change a module mode. `INPUT_BUTTON_STATE_LIMITS` in
+`aioampio.models.config` advertises this validation capability to local consumers.
+This change is prepared for 2.9.0 and is not included in the published 2.8.0 package. Synthetic MROL frame
+replays cover both decoded banks and all gesture types; physical wired-button
+acceptance remains pending.
+
 ### Touch panels (2.5.0)
 
 Configure each physical touch field explicitly under `touch_buttons`. These

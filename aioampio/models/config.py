@@ -100,6 +100,10 @@ TOUCH_PANEL_INPUT_COUNTS = {
 }
 
 
+# Decoded input banks; this is not a claim about a module hardware count.
+INPUT_BUTTON_STATE_LIMITS = {"binout": 24, "bin": 144}
+
+
 MASKED_LIGHT_OUTPUT_COUNTS = {DeviceType.MLED: 16, DeviceType.MREL8S: 8}
 
 
@@ -249,13 +253,11 @@ class DeviceCfg(BaseModel):
 
     @model_validator(mode="after")
     def validate_touch_buttons(self) -> DeviceCfg:
-        """Require distinct physical touch inputs on a known panel model."""
+        """Require distinct binary inputs, retaining panel-specific field limits."""
         # pylint: disable=not-an-iterable
         if not self.touch_buttons:
             return self
-        count = TOUCH_PANEL_INPUT_COUNTS.get(self.model)
-        if count is None:
-            raise ValueError("Touch buttons require a supported M-DOT panel model")
+        panel_count = TOUCH_PANEL_INPUT_COUNTS.get(self.model)
         identifiers: set[str] = set()
         for field in (
             "touch_buttons",
@@ -274,14 +276,19 @@ class DeviceCfg(BaseModel):
                 if identifier in identifiers:
                     raise ValueError(f"Duplicate resource ID: {identifier}")
                 identifiers.add(identifier)
-        inputs: set[int] = set()
+        inputs: set[tuple[str, int]] = set()
         for button in self.touch_buttons:  # pylint: disable=not-an-iterable
-            channel = int(button.states[0].split(".")[1])
+            prefix, raw_channel = button.states[0].split(".")
+            channel = int(raw_channel)
+            if panel_count is not None and prefix != "binout":
+                raise ValueError("M-DOT touch buttons require binout input states")
+            count = panel_count or INPUT_BUTTON_STATE_LIMITS[prefix]
             if not 1 <= channel <= count:
-                raise ValueError(f"Touch button input must be in 1..{count}")
-            if channel in inputs:
-                raise ValueError(f"Duplicate touch button input: {channel}")
-            inputs.add(channel)
+                raise ValueError(f"Button input must be in 1..{count} for {prefix}")
+            binding = (prefix, channel)
+            if binding in inputs:
+                raise ValueError(f"Duplicate touch button input: {prefix}.{channel}")
+            inputs.add(binding)
         return self
 
     @model_validator(mode="after")
@@ -396,7 +403,7 @@ class PanelLightCfg(BaseModel):
 
 
 class TouchButtonCfg(PlatformCfg):
-    """One physical capacitive input with locally recognized gestures."""
+    """One physical binary input with locally recognized button gestures."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -410,9 +417,12 @@ class TouchButtonCfg(PlatformCfg):
         """A gesture recognizer must follow exactly one physical input."""
         if not str(self.id).strip():
             raise ValueError("Touch button ID must not be blank")
-        if len(self.states) != 1 or not self.states[0].startswith("binout."):
-            raise ValueError("Touch buttons require exactly one binout input state")
-        self.states = [f"binout.{int(self.states[0].split('.')[1])}"]
+        if len(self.states) != 1:
+            raise ValueError("Buttons require exactly one binary input state")
+        prefix, channel = self.states[0].split(".")
+        if prefix not in INPUT_BUTTON_STATE_LIMITS:
+            raise ValueError("Buttons require binout or bin input states")
+        self.states = [f"{prefix}.{int(channel)}"]
         return self
 
 

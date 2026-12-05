@@ -320,7 +320,7 @@ def test_invalid_button_configuration(field, value) -> None:
         Config.model_validate(cfg)
 
 
-def test_duplicate_ids_inputs_and_unsupported_device() -> None:
+def test_duplicate_ids_inputs_and_generic_device() -> None:
     original = configuration()
     for key, value in [("id", "input1"), ("states", "binout.4")]:
         cfg = deepcopy(original)
@@ -328,8 +328,7 @@ def test_duplicate_ids_inputs_and_unsupported_device() -> None:
         with pytest.raises(ValidationError, match="Duplicate"):
             Config.model_validate(cfg)
     original["devices"][0]["model"] = 4
-    with pytest.raises(ValidationError, match="supported M-DOT"):
-        Config.model_validate(original)
+    assert Config.model_validate(original).devices[0].touch_buttons
 
 
 def test_touch_button_accepts_only_boolean_states() -> None:
