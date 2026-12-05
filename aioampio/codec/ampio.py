@@ -62,6 +62,7 @@ class StateType(Enum):
     BOUT_2 = 0x1F
     BOUT_3 = 0x20
     EVENT = 0x2B
+    EVENT_VALUED_LEGACY = 0x8B
     S16B10000_1 = 0x21
     S16B10000_2 = 0x22
     S16B10000_3 = 0x23
@@ -229,6 +230,27 @@ def _decode_satel_status(frame: CANFrame) -> list[AmpioMessage] | None:
 # ---------------------------------------------------------------------
 # Concrete decoders (single-topic)
 # ---------------------------------------------------------------------
+
+
+@register_state_decoder(StateType.EVENT)
+@register_state_decoder(StateType.EVENT_VALUED_LEGACY)
+def _decode_native_event(frame: CANFrame) -> list[AmpioMessage] | None:
+    """FE2B carries a LE16 number; valued events add a U8 at byte four."""
+    if not 4 <= len(frame.data) <= 8:
+        return []
+    if frame.data[1] == 0x8B and len(frame.data) < 5:
+        return []
+    return [
+        AmpioMessage(
+            topic=f"{frame.can_id:08x}.native_event",
+            payload={
+                "number": int.from_bytes(frame.data[2:4], "little"),
+                "value": frame.data[4] if len(frame.data) >= 5 else None,
+                "frame_type": frame.data[1],
+            },
+            raw=frame,
+        )
+    ]
 
 
 @register_state_decoder(StateType.LEGACY_METEO_BINARY)

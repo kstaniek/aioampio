@@ -51,6 +51,8 @@ from aioampio.controllers.panel_buzzers import PanelBuzzersController
 from .controllers.lights import LightsController
 from .controllers.devices import DevicesController
 
+from .codec.base import AmpioMessage
+from .native_events import NativeEvents
 from .state_store import StateStore
 from .helpers.rx_reader import BoundedAsyncCanReader
 from .util import CanInterface, _discover_backends
@@ -89,9 +91,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._config = AmpioConfig(self)
 
         self.state_store = StateStore(self)
-        self._frame_processor = FrameProcessor(
-            self.logger, self.state_store.apply_message
-        )
+        self._frame_processor = FrameProcessor(self.logger, self._on_decoded_message)
 
         self._devices = DevicesController(self)
         self._lights = LightsController(self)
@@ -110,6 +110,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._panel_buzzers = PanelBuzzersController(self)
         self._panel_command_locks: dict[str, asyncio.Lock] = {}
 
+        self._native_events = NativeEvents(self, self._apply_filters)
         self._whitelist: set[int] = set()
         self._module_traffic = ModuleTraffic(())
 
@@ -766,6 +767,23 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._rx_total += 1
         self._last_rx_mono = time.monotonic()
 
+    @property
+    def native_events(self) -> NativeEvents:
+        """Native event receive subscriptions and explicit transmission."""
+        return self._native_events
+
+    async def _on_decoded_message(self, message: AmpioMessage) -> bool:
+        """Route occurrences separately from deduplicated resource states."""
+        if message.topic.endswith(".native_event"):
+            return await self._native_events.receive(message)
+        if (
+            self._native_events.listening
+            and self._whitelist
+            and message.raw.can_id not in self._whitelist
+        ):
+            return False
+        return await self.state_store.apply_message(message)
+
     async def _on_frame(self, msg: can.Message) -> None:
         """Validate and decode a frame through the shared processor."""
         await self._frame_processor.process(msg)
@@ -774,7 +792,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
 
     def _apply_filters(self) -> None:
         """Apply CAN ID whitelist as hardware/driver filters."""
-        if not self._whitelist or self._bus is None:
+        if self._bus is None:
             return
         # Exact match for extended (29-bit) IDs
         filters = [
@@ -782,7 +800,10 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             for can_id in self._whitelist
         ]
         try:
-            self._bus.set_filters(filters)  # type: ignore[arg-type]
+            if self._native_events.listening:
+                self._bus.set_filters(None)
+            elif self._whitelist:
+                self._bus.set_filters(filters)  # type: ignore[arg-type]
             self.logger.info("Device whitelist applied for %d devices", len(filters))
         except Exception:  # pylint: disable=broad-exception-caught
             # Some drivers may not support filters; don’t crash the bridge

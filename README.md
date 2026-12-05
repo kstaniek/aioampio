@@ -17,6 +17,51 @@ Assistant imports in a fresh interpreter while initializing the library.
 
 ## Version 2
 
+### Native installation-wide events (2.11.0)
+
+Subscribe to actual incoming event occurrences independently of cached resource
+states. Repeated identical frames are delivered repeatedly; subscribing does not
+replay a previous event. The callback runs on the bridge event loop and should
+return quickly. Both synchronous and asynchronous callbacks are supported.
+
+```python
+remove = bridge.native_events.subscribe(lambda event: print(
+    event.number, event.value, event.source_can_id, event.sequence
+))
+await bridge.native_events.send(34)       # Classic numbered pulse
+await bridge.native_events.send(290, 0)  # Ampio 2.0, including value zero
+remove()                                # Idempotent unsubscribe
+```
+
+Classic and valued events share the same number space. Some legacy conditions
+compare only the low byte and ignore the value: event 290 can therefore activate
+a rule for event 34. This behavior was confirmed on the user's buzzer test and
+does not validate Ampio 2.0 value support. Check the actual rules before choosing
+numbers for a physical test.
+
+Numbers are 0–65535, values are 0–255. Omit the value for a classic event.
+`NativeEvent` also contains `protocol`, `received_at`, and `frame_type`.
+An event is not a state topic and is never placed in `StateStore`. Listening opens
+CAN filters to receive unknown senders; ordinary unknown-device states remain
+filtered when a configured device whitelist exists. Unsubscribing restores the
+whitelist. Callbacks persist across transport reconnects without cached replay.
+
+Transmission uses the existing transport and raises `AmpioTransmissionError`
+when it cannot send. It never simulates receipt or queues a command for a future
+connection. The default source is controller ID `0x0F000000`; override it with
+`source_can_id=` only when you have chosen an appropriate 29-bit sender ID.
+Do not use the vendor's internal `0xFFFFFFFF` local-MAC sentinel as a CAN ID.
+
+The classic FE2B four-byte encoding is confirmed by original vendor firmware.
+Current Designer condition compilation establishes a LE16 event number and U8
+value at byte 4 for Ampio 2.0; the decoder accepts FE2B and legacy FE8B. The
+classic transmit path with controller ID `0x0F000000` was confirmed on physical
+panel buzzers. Valued event 34 with value 1 was received from Designer through
+the real server. Value-dependent behavior in a compatible module remains
+experimental; offline tests are not hardware acceptance.
+HA configuration, entities, actions and automation examples are documented in
+[hacs-ampio native events](https://github.com/kstaniek/hacs-ampio/blob/main/docs/native-events.md).
+
 ### Read-only module discovery (2.9.0 candidate)
 
 `DiscoveryScanner` and `DiscoveryOptions` are public APIs for explicitly scanning

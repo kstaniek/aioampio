@@ -23,14 +23,20 @@ def _reload_ampio_codec_module() -> None:
 @pytest.fixture(scope="module")
 def codecs():
     """Expose the registry's decoder objects (new: _decoders; legacy: _codecs)."""
-    _reload_ampio_codec_module()
     reg = registry()
+    original = list(reg._decoders)
+    _reload_ampio_codec_module()
     decs = getattr(reg, "_decoders", None)
     if decs is None:
         decs = getattr(reg, "_codecs", None)  # legacy compat
     assert isinstance(decs, list)
     assert len(decs) >= 1
-    return decs
+    try:
+        yield decs
+    finally:
+        # Re-importing registers another built-in codec. Do not leak it into
+        # later occurrence tests, where state deduplication cannot hide duplicates.
+        reg._decoders = original
 
 
 def _mv(data: bytes) -> memoryview:

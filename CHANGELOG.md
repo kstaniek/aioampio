@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.11.0 — 2026-12-05
+
+- Add `bridge.native_events.subscribe()` and `send()`, public `NativeEvent` and
+  `encode_native_event()`, independent of resource-state caching and deduplication.
+- Decode classic FE2B pulses and valued FE2B/FE8B broadcasts with a LE16 number
+  and optional U8 value. Emit modern FE2B for valued transmission.
+- Receive from unconfigured senders while subscribed, retaining software filtering
+  of unrelated resource states and restoring device filters after unsubscribe.
+- Validate number/value/source bounds before sending once through the existing
+  transport. Do not invent receipts or replay commands after reconnect.
+- Cover original classic sender vectors and offline virtual CAN roundtrips.
+  Record user-confirmed classic transmission to panel buzzers and Designer-to-HA
+  valued reception through the real Ampio server. Value-dependent behavior of
+  compatible modules remains experimental and requires separate acceptance.
+- Document legacy low-byte matching: event 290 can activate an event-34 rule,
+  irrespective of the additional value.
+
 ## 2.10.0 — 2026-12-05
 
 - Decode the six-byte legacy METEO rain broadcast (`meteo.1`) from the vendor
