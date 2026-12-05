@@ -34,6 +34,7 @@ state_value_types = {
     "s16b10000",
     "temperature",
     "binout",
+    "meteo",
     "response",
     "arming",
     "arming_10s",
@@ -75,6 +76,8 @@ class DeviceType(Enum):
 
     MRGBW = 12
     MSENS = 44
+    MMETEO = 34
+    MRDN5 = 38
     MLED = 17
     MDIM = 5
     MCOM = 25
@@ -433,6 +436,7 @@ class SensorCfg(PlatformCfg):
 
     platform: str = "sensor"
     device_class: str | None = None
+    multiplier: float = Field(default=1.0, strict=True, gt=0, allow_inf_nan=False)
 
     @field_validator("device_class", mode="after")
     @classmethod
