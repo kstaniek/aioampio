@@ -1,6 +1,7 @@
 """Model for sensor entity."""
 
 from dataclasses import dataclass, field
+from decimal import Decimal
 from typing import Any
 import logging
 
@@ -22,11 +23,17 @@ class Sensor:
     area: str | None = None
     unit_of_measurement: str | None = None
     device_class: str | None = None
+    multiplier: float = 1.0
 
     type: ResourceTypes = ResourceTypes.SENSOR
 
     def __post_init__(self) -> None:
         """Post init to set default unit of measurement based on device class."""
+        if isinstance(self.multiplier, bool):
+            raise ValueError("Sensor multiplier must be a positive finite number")
+        self.multiplier = validate_numeric_value(self.multiplier)
+        if self.multiplier <= 0:
+            raise ValueError("Sensor multiplier must be positive")
         if self.unit_of_measurement is None and self.device_class is not None:
             self.unit_of_measurement = self._get_default_unit(self.device_class)
 
@@ -36,6 +43,8 @@ class Sensor:
         units = {
             "temperature": "°C",
             "humidity": "%",
+            "voltage": "V",
+            "wind_speed": "km/h",
             "atmospheric_pressure": "hPa",
             "illuminance": "lx",
             "sound_pressure": "dB",
@@ -60,6 +69,10 @@ class Sensor:
 
         try:
             new_state = validate_numeric_value(value)
+            if self.multiplier != 1:
+                new_state = validate_numeric_value(
+                    Decimal(str(new_state)) * Decimal(str(self.multiplier))
+                )
 
             if self.state == new_state:
                 return False

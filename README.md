@@ -843,3 +843,21 @@ recovery. Subscribe does not emit an initial value; read
 `bridge.metrics.reconnects` for the current count. The initial connection is not
 counted; failed retry cycles are counted. The counter lasts for the bridge
 instance, including stop/start, and starts at zero for a new instance.
+
+## RDN and legacy METEO support
+
+Version 2.10.0 accepts model 38 (M-RDN-5) and model 34 (legacy M-METEO).
+Their ordinary read-only resources use existing broadcast decoders. RDN voltage
+channels 1–7 bind to `s16b.1`–`s16b.7` with `multiplier: 0.1`; its nine diagnostic
+signals use `binout.1`–`binout.9`. The multiplier applies to that numeric sensor
+only and leaves other consumers and the raw payload unchanged. A missing value
+remains unknown. Voltage and wind-speed classes default to V and km/h.
+
+The observed legacy METEO broadcasts temperature, illuminance and wind speed on
+`s16b10000.1`–`s16b10000.3`. Its six-byte FE26 frame exposes rain as `meteo.1`
+(binary sensor, `moisture` class). The vendor U034.dll PCB-1 profile places rain
+at full-frame bit 24, active high. The decoder rejects the eight-byte radio RDS
+layout that reuses the same subtype. The dry frame and synthetic transitions
+are tested; a physical wet/dry transition is still pending. Modern M-METEO
+Modbus registers do not establish this older CAN board's capabilities; no extra
+humidity or pressure channels are inferred. No control commands are added.

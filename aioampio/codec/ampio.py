@@ -67,6 +67,7 @@ class StateType(Enum):
     S16B10000_3 = 0x23
     S16B10000_4 = 0x24
     S16B10000_5 = 0x25
+    LEGACY_METEO_BINARY = 0x26
     SATEL_BREACHED = 0x38
     SATEL_ARMING = 0x39
     SATEL_ARMING_10S = 0x3A
@@ -228,6 +229,23 @@ def _decode_satel_status(frame: CANFrame) -> list[AmpioMessage] | None:
 # ---------------------------------------------------------------------
 # Concrete decoders (single-topic)
 # ---------------------------------------------------------------------
+
+
+@register_state_decoder(StateType.LEGACY_METEO_BINARY)
+def _decode_legacy_meteo_binary(frame: CANFrame) -> list[AmpioMessage] | None:
+    """Decode the six-byte legacy weather frame, not the radio RDS layout.
+
+    U034.dll PCB-1 condition descriptions place Deszcz at full-frame bit 24
+    (byte 3, bit 0). Only an explicitly configured meteo.1 consumer uses it.
+    """
+    if len(frame.data) != 6:
+        return []
+    payload = decode_payload(frame.data, (BitFlag("state", 3, 0),))
+    if payload is None:
+        return []
+    return [
+        AmpioMessage(topic=f"{frame.can_id:08x}.meteo.1", payload=payload, raw=frame)
+    ]
 
 
 @register_state_decoder(StateType.DATETIME)

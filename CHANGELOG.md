@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased
+## 2.10.0 — 2026-12-05
+
+- Decode the six-byte legacy METEO rain broadcast (`meteo.1`) from the vendor
+  U034.dll PCB-1 condition profile: FE26 full-frame bit 24, active high.
+  Reject malformed lengths and the separate eight-byte radio RDS layout.
+
+- Add model identifiers for M-RDN-5 (38) and legacy M-METEO (34).
+- Add an explicit positive finite `multiplier` for numeric sensors, preserving
+  the raw decoded payload and unscaled consumers. Include default V and km/h
+  units for voltage and wind-speed classes. Replay observed RDN and METEO frames
+  without physical transmission. Nonzero weather measurements and physical
+  rain/fault transitions remain model-specific hardware acceptance work.
 
 ## 2.9.0 — 2026-12-05
 
