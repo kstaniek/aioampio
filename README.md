@@ -340,6 +340,31 @@ playback is resumed automatically. Long playback needs the host connection and
 is approximate under event-loop or CAN congestion. The 655.35 s limit is the
 API's maximum total duration, not a single-frame duration.
 
+For **M-DOT-15 (model 27)**, the library automatically selects the older
+`09 00 tone duration_u8` command when the module's protocol is **below 22**.
+Protocol 22 and newer use the action-test format described above. No buzzer
+format option is needed. The device's optional `protocol` metadata is supplied
+by discovery/the host application, alongside PCB and software version, and is
+preserved in configuration round-trips. Unknown protocol (`None` or omitted)
+retains the existing action-test behavior; PCB/software values are not used to
+guess a protocol. Other M-DOT models retain their existing format.
+
+The legacy duration follows the vendor editor's **100 ms** convention and rounds
+upward after the API's 10 ms quantization, so a positive request below 100 ms
+sends one nonzero tick. One native command is limited to **25.5 s**; longer
+requests renew finite commands every 25 s. `stop()` submits a finite silent-tone
+replacement `09 00 00 01`. No command requests a zero-duration latch, and
+disconnect cancels renewal without sending or replaying anything. After
+disconnect, the last legacy command can remain active for up to 25.5 s under
+the vendor time convention.
+
+Audible legacy playback was confirmed on **M-DOT-15, PCB 2, software 10032,
+protocol 11, CAN 0x21E1**, using tone 6 and raw duration 20. Exact timing, other
+tones, and early cancellation by the silent replacement were not independently
+measured on that hardware. Automated tests cover encoding, protocol selection
+and lifecycle; they do not extend physical acceptance to other revisions.
+This adds no legacy symbol/status RGB command.
+
 All buzzer and panel-light commands share a destination lock so their
 multiframe fragments cannot interleave. No stored touch-press sound settings
 are changed. Runtime volume control is not exposed because this format has no

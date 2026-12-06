@@ -20,3 +20,4 @@ class Device:
     area: str | None = None
 
     type: ResourceTypes = ResourceTypes.DEVICE
+    protocol: int | None = None

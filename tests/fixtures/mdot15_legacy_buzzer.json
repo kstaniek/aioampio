@@ -1,0 +1,30 @@
+{
+  "source": "User-authorized direct CAN probe, independent TCP receiver, 2026-12-06",
+  "module": {
+    "can_id": 8673,
+    "model": 27,
+    "pcb": 2,
+    "software": 10032,
+    "protocol": 11
+  },
+  "tone": 6,
+  "requested_seconds": 2,
+  "duration_raw": 20,
+  "on_payload": "09000614",
+  "silent_payload": "09000001",
+  "on_frames": [
+    "000021e116000223",
+    "000021e116010900",
+    "000021e116020614"
+  ],
+  "silent_frames": [
+    "000021e11600020a",
+    "000021e116010900",
+    "000021e116020001"
+  ],
+  "acceptance": {
+    "sound": "User confirmed audible sound",
+    "exact_duration": "Not physically measured; 100 ms conversion follows vendor editor",
+    "early_stop": "Not independently accepted; silent replacement followed finite playback"
+  }
+}
