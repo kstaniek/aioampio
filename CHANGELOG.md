@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.11.1 — 2026-12-06
+
+- Automatically select the older `09 00` buzzer command for M-DOT-15 modules
+  with protocol below 22. Preserve the existing format for protocol >=22,
+  unknown protocol and other M-DOT models; no user format setting is needed.
+- Preserve optional device `protocol` metadata in validated configurations and
+  runtime devices for consumers of discovery data.
+- Apply the vendor legacy 100 ms duration convention with nonzero finite ticks,
+  bounded renewal, silent-tone replacement and cancellation on disconnect.
+- Record user-confirmed audible M-DOT-15 PCB-2/software-10032/protocol-11
+  playback; exact hardware timing and early-stop behavior remain unverified.
+
 ## 2.11.0 — 2026-12-05
 
 - Add `bridge.native_events.subscribe()` and `send()`, public `NativeEvent` and

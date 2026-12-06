@@ -194,6 +194,7 @@ class DeviceCfg(BaseModel):
     id: str | None = None
     pcb: int = 0
     sw_version: int = 0
+    protocol: int | None = Field(default=None, strict=True, ge=0, le=255)
     area: str | None = None
     binary_sensors: list[BinarySensorCfg] = Field(default_factory=list)
     sensors: list[SensorCfg] = Field(default_factory=list)
