@@ -931,3 +931,53 @@ layout that reuses the same subtype. The dry frame and synthetic transitions
 are tested; a physical wet/dry transition is still pending. Modern M-METEO
 Modbus registers do not establish this older CAN board's capabilities; no extra
 humidity or pressure channels are inferred. No control commands are added.
+
+
+## Experimental virtual CAN devices (2.12.0)
+
+Version 2.12.0 exposes `bridge.virtual_devices` independently of
+Home Assistant. Configure virtual channel counts and publish complete snapshots
+through the bridge's existing transport. Configuration alone sends no frames.
+
+```python
+from aioampio import VirtualDevice
+
+# Use an initialized, connected bridge and an address not used by another producer.
+bridge.virtual_devices.configure([
+    VirtualDevice(
+        can_id=0x11001000,
+        inputs=1,
+        outputs=1,
+        temperatures=1,
+        writable_outputs=(1,),  # One-based; empty by default.
+    )
+])
+
+# A synchronous callback should enqueue work in its consumer, then return.
+unsubscribe = bridge.virtual_devices.subscribe(command_queue.put_nowait)
+await bridge.virtual_devices.publish_temperatures(0x11001000, [22.6])
+await bridge.virtual_devices.publish_binary(0x11001000, [False], [True])
+
+# Unsubscribe and remove definitions before disposing the consumer.
+unsubscribe()
+bridge.virtual_devices.configure([])
+```
+
+Virtual addresses use the inspected Designer's `0x11001000–0x11001FFF` range.
+The descriptor supports up to 24 inputs, 24 outputs and six temperatures.
+FE06/FE07 carry temperatures in Celsius with 0.1-degree resolution; FE0F packs
+24 input and 24 output bits separately. Reject missing or invalid values in the
+consumer instead of replacing unknown readings with zero.
+
+Incoming commands are explicit requests, not state confirmations. Only declared
+writable outputs receive researched ON/OFF/toggle commands. Direct indexed,
+16-bit masked and F22 forms are bounded and validated; unknown actions, invalid
+checksums, out-of-order fragments and masks touching read-only slots are rejected.
+No command or snapshot is replayed by this API after reconnect. The consumer
+must publish actual device state separately.
+
+Register the corresponding capabilities in Ampio Designer to use this virtual
+address in its project. This API does not write server administration profiles,
+host native rules, or configure an LCD. Multi-channel temperature registration,
+physical LCD rendering and incoming-control acceptance remain separate hardware
+tests. This API was introduced in 2.12.0.
