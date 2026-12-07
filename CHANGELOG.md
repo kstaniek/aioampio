@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.12.0 — 2026-12-07
+
+- Add experimental `bridge.virtual_devices` snapshots and bounded addressed
+  command subscriptions, using the existing transport and the Designer virtual
+  CAN range. Encode FE06/FE07 temperatures and FE0F input/output states.
+- Decode researched direct and F22 ON/OFF/toggle requests only for explicitly
+  writable outputs. Require ordered fragments and valid checksums, isolate
+  concurrent senders, bound reassembly memory, and clear session state.
+- Keep virtual requests separate from state feedback and filter unrelated
+  physical broadcasts while receiving controller-addressed virtual commands.
+  Physical virtual-device acceptance remains pending.
+
 ## 2.11.1 — 2026-12-06
 
 - Automatically select the older `09 00` buzzer command for M-DOT-15 modules

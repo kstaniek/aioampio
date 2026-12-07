@@ -53,6 +53,7 @@ from .controllers.devices import DevicesController
 
 from .codec.base import AmpioMessage
 from .native_events import NativeEvents
+from .virtual_devices import VirtualDevices
 from .state_store import StateStore
 from .helpers.rx_reader import BoundedAsyncCanReader
 from .util import CanInterface, _discover_backends
@@ -111,6 +112,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._panel_command_locks: dict[str, asyncio.Lock] = {}
 
         self._native_events = NativeEvents(self, self._apply_filters)
+        self._virtual_devices = VirtualDevices(self, self._apply_filters)
         self._whitelist: set[int] = set()
         self._module_traffic = ModuleTraffic(())
 
@@ -213,6 +215,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         """Initialize the bridge."""
         await self._config.initialize(self._ampio_cfg)
         self._whitelist = self._config.whitelist_can_ids
+        self._virtual_devices.validate_addresses()
         self._module_traffic = ModuleTraffic(self._whitelist)
 
         await asyncio.gather(
@@ -284,6 +287,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         await self._touch_buttons.reset()
         await self._panel_lights.reset()
         await self._panel_buzzers.reset()
+        self._virtual_devices.reset()
 
     # --- State Machine Methods ----------------------------------------------
 
@@ -768,6 +772,11 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         self._last_rx_mono = time.monotonic()
 
     @property
+    def virtual_devices(self) -> VirtualDevices:
+        """Experimental virtual device snapshots and incoming command requests."""
+        return self._virtual_devices
+
+    @property
     def native_events(self) -> NativeEvents:
         """Native event receive subscriptions and explicit transmission."""
         return self._native_events
@@ -776,6 +785,11 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
         """Route occurrences separately from deduplicated resource states."""
         if message.topic.endswith(".native_event"):
             return await self._native_events.receive(message)
+        if (
+            self._virtual_devices.listening
+            and message.raw.can_id not in self._whitelist
+        ):
+            return False
         if (
             self._native_events.listening
             and self._whitelist
@@ -786,7 +800,8 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
 
     async def _on_frame(self, msg: can.Message) -> None:
         """Validate and decode a frame through the shared processor."""
-        await self._frame_processor.process(msg)
+        if not self._virtual_devices.receive(msg):
+            await self._frame_processor.process(msg)
 
     # --- Internal connection/watchdog helpers -------------------------------
 
@@ -800,7 +815,7 @@ class AmpioBridge:  # pylint: disable=too-many-instance-attributes,too-many-publ
             for can_id in self._whitelist
         ]
         try:
-            if self._native_events.listening:
+            if self._native_events.listening or self._virtual_devices.listening:
                 self._bus.set_filters(None)
             elif self._whitelist:
                 self._bus.set_filters(filters)  # type: ignore[arg-type]
